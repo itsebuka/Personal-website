@@ -21,10 +21,10 @@ const pcbBoards = [
 
 export default function ProjectArchiveExtras({ projectId }: { projectId: string }) {
   if (projectId === "hardware-archive") {
-    return <section className="card detail-section"><p className="eyebrow">Interactive archive</p><h2>Inspect selected CAD models</h2><div className="video-grid">{cadModels.map((model) => <div className="card" style={{ padding: 12 }} key={model.file}><CadViewer url={cadBase + model.file} name={model.name} height={340} /><p className="muted" style={{ fontSize: 12, margin: "10px 0 0" }}>{model.name}</p></div>)}</div></section>;
+    return <section className="card detail-section"><p className="eyebrow">Interactive archive</p><h2>Inspect selected CAD models</h2><div className="video-grid">{cadModels.map((model) => <div className="card" style={{ padding: 10 }} key={model.file}><CadViewer url={cadBase + model.file} name={model.name} height={260} /><p className="muted" style={{ fontSize: 12, margin: "8px 0 0" }}>{model.name}</p></div>)}</div></section>;
   }
   if (projectId === "pcb-design-core") {
-    return <section className="card detail-section"><p className="eyebrow">Interactive archive</p><h2>Inspect selected PCB layouts</h2><div className="video-grid">{pcbBoards.map((board) => <div className="card" style={{ padding: 12 }} key={board.url}><PcbViewer pcbUrl={board.url} boardName={board.name} height={340} /><p className="muted" style={{ fontSize: 12, margin: "10px 0 4px" }}>{board.name}</p><p className="faint" style={{ fontSize: 12, margin: 0 }}>{board.desc}</p></div>)}</div></section>;
+    return <section className="card detail-section"><p className="eyebrow">Interactive archive</p><h2>Inspect selected PCB layouts</h2><div className="video-grid">{pcbBoards.map((board) => <div className="card" style={{ padding: 10 }} key={board.url}><PcbViewer pcbUrl={board.url} boardName={board.name} height={260} /><p className="muted" style={{ fontSize: 12, margin: "8px 0 4px" }}>{board.name}</p><p className="faint" style={{ fontSize: 12, margin: 0 }}>{board.desc}</p></div>)}</div></section>;
   }
   return null;
 }
