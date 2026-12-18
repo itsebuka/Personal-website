@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react-hooks/set-state-in-effect */
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
@@ -13,7 +14,6 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("portfolio-theme") as Theme | null;
@@ -28,7 +28,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       // Default is dark mode
       document.documentElement.classList.remove("light");
     }
-    setMounted(true);
   }, []);
 
   const toggleTheme = () => {

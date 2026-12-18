@@ -1,12 +1,12 @@
-import Certifications from "@/components/Certifications";
+import ContactExperience from "@/components/ContactExperience";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Certifications | Ebuka Eleogu",
+  title: "Contact | Ebuka Eleogu",
   description:
-    "Professional certifications earned by Ebuka Eleogu: Industry Readiness Program, Autodesk Fusion 360, and NVIDIA RAG Certification.",
+    "Contact Ebuka Eleogu about engineering projects, technical questions or collaboration.",
 };
 
 export default function CertificationsPage() {
-  return <Certifications />;
+  return <ContactExperience />;
 }

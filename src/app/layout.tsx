@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import FilmGrain from "@/components/FilmGrain";
@@ -11,16 +11,24 @@ const inter = Inter({
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const space = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-space",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ebuka's Portfolio",
+  title: {
+    default: "Ebuka Eleogu — Electrical & Electronics Engineering",
+    template: "%s | Ebuka Eleogu",
+  },
   description:
-    "Portfolio of Ebuka Eleogu. Specialized in multilayer PCB design, RF signal intelligence, embedded C++ firmware, and defense systems prototyping.",
+    "Portfolio of Ebuka Eleogu, an Electrical and Electronics Engineering undergraduate exploring hardware design, embedded systems, robotics, PCB design, AI and power systems.",
+  openGraph: {
+    title: "Ebuka Eleogu — Engineering, Hardware & Intelligence",
+    description: "A technical portfolio spanning hardware, embedded systems, robotics, AI and power systems.",
+    type: "website",
+  },
   keywords: [
     "Ebuka Eleogu Portfolio",
     "Hardware Systems",
@@ -40,14 +48,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <body
-        className={`${inter.variable} ${playfair.variable} font-sans h-full overflow-hidden antialiased`}
-      >
+      <body className={`${inter.variable} ${space.variable} antialiased`}>
         <ThemeProvider>
           <FilmGrain />
-          <div className="flex flex-col h-full">
+          <div className="min-h-screen flex flex-col">
             <Navbar />
-            <main className="flex-1 min-h-0 overflow-y-auto scroll-area">
+            <main className="site-main flex-1">
               {children}
             </main>
           </div>
