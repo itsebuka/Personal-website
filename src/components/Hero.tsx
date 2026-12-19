@@ -91,31 +91,31 @@ export default function Home() {
   return (
     <section
       id="home"
-      className="min-h-full flex flex-col items-center justify-between px-4 sm:px-6 text-center relative overflow-hidden pt-6 sm:pt-10 pb-6 scroll-area"
+      className="min-h-full flex flex-col items-center justify-between px-4 sm:px-6 text-center relative overflow-hidden pt-12 sm:pt-16 pb-10 scroll-area"
     >
       <WireframeBackground />
 
       {/* ── Centre Content ───────────────────────────── */}
-      <div className="flex flex-col items-center justify-center flex-1 z-10 my-auto">
+      <div className="w-full max-w-4xl flex flex-col items-center justify-center flex-1 z-10 my-auto">
         {/* Avatar circle */}
-        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[#2a2a2a] overflow-hidden mb-6 sm:mb-8 select-none shrink-0">
+        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-[#2a2a2a] overflow-hidden mb-7 sm:mb-9 select-none shrink-0">
           <Image
             src="/avatar.png"
             alt="Ebuka Eleogu"
-            width={80}
-            height={80}
+            width={96}
+            height={96}
             className="w-full h-full object-cover object-top"
             priority
           />
         </div>
 
         {/* Main heading */}
-        <h1 className="font-serif text-3xl sm:text-6xl md:text-7xl font-bold text-white mb-3 sm:mb-4 tracking-tight leading-tight">
+        <h1 className="font-serif text-4xl sm:text-7xl md:text-8xl font-bold text-white mb-4 sm:mb-5 tracking-tight leading-tight">
           Ebuka&apos;s Portfolio
         </h1>
 
         {/* Typewriter subtitle */}
-        <p className="font-sans text-sm sm:text-base text-zinc-400 min-h-[26px] mb-8 sm:mb-10 flex items-center justify-center gap-1.5">
+        <p className="font-sans text-base sm:text-lg text-zinc-400 min-h-[30px] mb-9 sm:mb-12 flex items-center justify-center gap-1.5">
           <span>{displayText}</span>
           <span className="inline-block w-px h-4 bg-zinc-500 animate-pulse" />
         </p>
@@ -126,7 +126,7 @@ export default function Home() {
             <Link
               href="/projects"
               id="hero-cta"
-              className="bg-white text-black font-sans font-semibold text-xs sm:text-sm px-6 sm:px-8 py-3 rounded hover:bg-zinc-100 active:bg-zinc-200 transition-colors duration-150 block w-full sm:w-auto"
+              className="bg-white text-black font-sans font-semibold text-sm sm:text-base px-7 sm:px-9 py-3.5 rounded hover:bg-zinc-100 active:bg-zinc-200 transition-colors duration-150 block w-full sm:w-auto"
             >
               Explore my projects
             </Link>
@@ -135,7 +135,7 @@ export default function Home() {
             <a
               href="/Ebuka_Eleogu_Resume.docx"
               download
-              className="bg-transparent text-white border border-[#333] font-sans font-semibold text-xs sm:text-sm px-6 sm:px-8 py-3 rounded hover:bg-[#111] hover:border-[#555] transition-colors duration-150 flex items-center justify-center gap-2 w-full sm:w-auto"
+              className="bg-transparent text-white border border-[#333] font-sans font-semibold text-sm sm:text-base px-7 sm:px-9 py-3.5 rounded hover:bg-[#111] hover:border-[#555] transition-colors duration-150 flex items-center justify-center gap-2 w-full sm:w-auto"
             >
               <FileText className="w-4 h-4" />
               Download CV
@@ -144,34 +144,34 @@ export default function Home() {
         </div>
 
         {/* Social icons */}
-        <div className="flex items-center gap-3 mb-6 sm:mb-0">
+        <div className="flex items-center gap-4 mb-7 sm:mb-0">
           <MagneticButton>
-            <a href="https://github.com/itsebuka" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="p-2 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
+            <a href="https://github.com/itsebuka" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="p-3 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
               <Github className="w-4 h-4" />
             </a>
           </MagneticButton>
           <MagneticButton>
-            <a href="https://www.linkedin.com/in/ebuka-eleogu-39a423306?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="p-2 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
+            <a href="https://www.linkedin.com/in/ebuka-eleogu-39a423306?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="p-3 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
               <Linkedin className="w-4 h-4" />
             </a>
           </MagneticButton>
           <MagneticButton>
-            <a href="https://x.com/jociefer" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X Profile" className="p-2 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
+            <a href="https://x.com/jociefer" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X Profile" className="p-3 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
               <Twitter className="w-4 h-4" />
             </a>
           </MagneticButton>
           <MagneticButton>
-            <a href="https://t.me/jocieferr" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="p-2 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
+            <a href="https://t.me/jocieferr" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="p-3 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
               <TelegramIcon className="w-4 h-4" />
             </a>
           </MagneticButton>
           <MagneticButton>
-            <a href="https://discord.com/users/1496083517736489020" target="_blank" rel="noopener noreferrer" aria-label="Discord" className="p-2 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
+            <a href="https://discord.com/users/1496083517736489020" target="_blank" rel="noopener noreferrer" aria-label="Discord" className="p-3 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
               <DiscordIcon className="w-4 h-4" />
             </a>
           </MagneticButton>
           <MagneticButton>
-            <a href="https://www.instagram.com/jocieferr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" className="p-2 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
+            <a href="https://www.instagram.com/jocieferr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" className="p-3 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
               <InstagramIcon className="w-4 h-4" />
             </a>
           </MagneticButton>
@@ -179,7 +179,7 @@ export default function Home() {
       </div>
 
       {/* ── Message Bar ─────────────────────────────── */}
-      <div className="w-full max-w-xl z-10 mt-4">
+      <div className="w-full max-w-2xl z-10 mt-8">
         {/* Subtle divider label */}
         <div className="flex items-center gap-3 mb-3">
           <div className="flex-1 h-px bg-[#1e1e1e]" />
