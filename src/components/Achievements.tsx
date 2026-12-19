@@ -130,7 +130,7 @@ export default function Achievements() {
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {achievementsList.map((item) => {
             const IconComp = item.icon;
@@ -138,12 +138,12 @@ export default function Achievements() {
               <motion.div
                 variants={itemVariants}
                 key={item.id}
-                className="bg-[#111111] border border-[#222222] rounded-lg p-4 sm:p-5 flex flex-col gap-4 hover:border-[#333333] transition-colors duration-200"
+                className="bg-[#111111] border border-[#222222] rounded-lg p-6 flex flex-col gap-5 hover:border-[#333333] transition-colors duration-200"
               >
                 {/* Icon + Timeframe row */}
                 <div className="flex items-center justify-between">
-                  <div className="p-2.5 border border-[#2a2a2a] rounded bg-[#1a1a1a]">
-                    <IconComp className="w-5 h-5 text-zinc-300" />
+                  <div className="p-3 border border-[#2a2a2a] rounded bg-[#1a1a1a]">
+                    <IconComp className="w-6 h-6 text-zinc-300" />
                   </div>
                   <span className="font-sans text-xs font-semibold text-zinc-400 border border-[#262626] bg-[#161616] px-2.5 py-0.5 rounded-full">
                     {item.timeframe}
@@ -152,7 +152,7 @@ export default function Achievements() {
 
                 {/* Title & Issuer */}
                 <div>
-                  <h3 className="font-sans text-sm font-bold text-white leading-snug">
+                  <h3 className="font-sans text-base font-bold text-white leading-snug">
                     {item.title}
                   </h3>
                   <p className="font-sans text-xs text-zinc-500 mt-0.5">
@@ -161,7 +161,7 @@ export default function Achievements() {
                 </div>
 
                 {/* Description */}
-                <p className="font-sans text-xs text-zinc-400 leading-relaxed flex-1">
+                  <p className="font-sans text-sm text-zinc-400 leading-relaxed flex-1">
                   {item.description}
                 </p>
 

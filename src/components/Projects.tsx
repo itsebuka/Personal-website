@@ -104,15 +104,15 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-full flex flex-col items-center justify-start sm:justify-center px-3 sm:px-6 py-4 sm:py-6 lg:py-4 scroll-area"
+      className="min-h-full flex flex-col items-center justify-start sm:justify-center px-3 sm:px-6 py-8 sm:py-10 lg:py-8 scroll-area"
     >
       <div className="w-full max-w-7xl">
         {/* Section heading */}
-        <div className="text-center mb-3 sm:mb-4">
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
+        <div className="text-center mb-7 sm:mb-8">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Projects Completed
           </h2>
-          <p className="font-sans text-xs text-zinc-500 mt-1">
+          <p className="font-sans text-sm text-zinc-500 mt-2">
             Click any project card to view hardware videos, code repositories, design schematics &amp; documents.
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function Projects() {
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {projects.map((project: StaticProject, index: number) => {
             const IconComp = project.icon;
@@ -137,8 +137,8 @@ export default function Projects() {
                 className="bg-[#111111] border border-[#222222] rounded-lg overflow-hidden flex flex-col cursor-pointer hover:border-[#444444] transition-all duration-200 group hover:bg-[#141414]"
               >
                 {/* Card visual header */}
-                <div className="h-16 sm:h-18 lg:h-16 bg-[#0d0d0d] border-b border-[#1e1e1e] flex items-center justify-center relative">
-                  <IconComp className="w-7 h-7 sm:w-8 sm:h-8 text-zinc-700 group-hover:text-zinc-400 transition-colors duration-200" />
+                <div className="h-24 sm:h-28 lg:h-24 bg-[#0d0d0d] border-b border-[#1e1e1e] flex items-center justify-center relative">
+                  <IconComp className="w-9 h-9 sm:w-10 sm:h-10 text-zinc-700 group-hover:text-zinc-400 transition-colors duration-200" />
 
                   {/* SYS_ID */}
                   <span className="absolute top-2 left-2.5 font-sans text-[8.5px] sm:text-[9px] text-zinc-600">
@@ -161,39 +161,39 @@ export default function Projects() {
                 </div>
 
                 {/* Card body */}
-                <div className="p-3 sm:p-3.5 flex flex-col flex-1 gap-1.5">
+                <div className="p-5 sm:p-6 flex flex-col flex-1 gap-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-sans text-[9px] sm:text-[9.5px] text-zinc-500 tracking-wider uppercase truncate">
+                    <span className="font-sans text-[10px] sm:text-xs text-zinc-500 tracking-wider uppercase truncate">
                       {project.tagline}
                     </span>
                   </div>
 
-                  <h3 className="font-sans text-xs sm:text-sm font-bold text-white group-hover:text-zinc-200 transition-colors leading-snug">
+                  <h3 className="font-sans text-base sm:text-lg font-bold text-white group-hover:text-zinc-200 transition-colors leading-snug">
                     {project.title}
                   </h3>
-                  <p className="font-sans text-[11px] sm:text-xs text-zinc-400 leading-relaxed line-clamp-2">
+                  <p className="font-sans text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3">
                     {project.description}
                   </p>
 
                   {/* Tech stack tags */}
-                  <div className="flex flex-wrap gap-1 mt-0.5">
+                  <div className="flex flex-wrap gap-1.5 mt-1">
                     {techList.slice(0, 3).map((t) => (
                       <span
                         key={t}
-                        className="font-sans text-[8.5px] sm:text-[9px] text-zinc-600 px-1.5 py-0.5 border border-[#222222] rounded bg-[#0d0d0d]"
+                        className="font-sans text-[9px] sm:text-[10px] text-zinc-500 px-2 py-1 border border-[#222222] rounded bg-[#0d0d0d]"
                       >
                         {t}
                       </span>
                     ))}
                     {techList.length > 3 && (
-                      <span className="font-sans text-[8.5px] sm:text-[9px] text-zinc-600 px-1.5 py-0.5 border border-[#222222] rounded bg-[#0d0d0d]">
+                        <span className="font-sans text-[9px] sm:text-[10px] text-zinc-500 px-2 py-1 border border-[#222222] rounded bg-[#0d0d0d]">
                         +{techList.length - 3} more
                       </span>
                     )}
                   </div>
 
                   {/* Action links footer */}
-                  <div className="flex items-center justify-between pt-2 sm:pt-2.5 border-t border-[#1e1e1e] mt-auto">
+                  <div className="flex items-center justify-between pt-4 border-t border-[#1e1e1e] mt-auto">
                     <span className="flex items-center gap-1.5 font-sans text-[11px] sm:text-xs text-zinc-400 group-hover:text-white transition-colors">
                       {project.videos && project.videos.length > 0 ? (
                         <>
