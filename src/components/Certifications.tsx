@@ -166,10 +166,10 @@ export default function Certifications() {
       id="certifications"
       className="min-h-full flex flex-col items-center justify-start sm:justify-center px-4 sm:px-6 py-8 sm:py-10 scroll-area"
     >
-      <div className="w-full max-w-5xl">
+      <div className="w-full max-w-6xl">
         {/* Section heading */}
         <div className="text-center mb-6 sm:mb-7">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
             Certifications
           </h2>
           <p className="font-sans text-xs sm:text-sm text-zinc-500 mt-1.5">
@@ -189,7 +189,7 @@ export default function Certifications() {
               key={cert.id}
               variants={itemVariants}
               onClick={() => setSelectedCert(cert)}
-              className="bg-[#111111] border border-[#222222] rounded-lg p-6 flex flex-col gap-5 hover:border-[#444444] transition-colors duration-200 cursor-pointer group hover:bg-[#141414]"
+              className="bg-[#111111] border border-[#222222] rounded-lg p-7 min-h-[330px] flex flex-col gap-5 hover:border-[#444444] transition-colors duration-200 cursor-pointer group hover:bg-[#141414]"
             >
               {/* Card top row: Brand Logo + Status badge */}
               <div className="flex items-center justify-between">
