@@ -10,7 +10,7 @@ interface CadViewerProps {
   height?: number;
 }
 
-export default function CadViewer({ url, name, height = 280 }: CadViewerProps) {
+export default function CadViewer({ url, name, height = 340 }: CadViewerProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
