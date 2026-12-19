@@ -175,3 +175,18 @@ html, body {
   overflow-x: hidden;
   overflow-y: auto;
 }
+
+/* Keep the home action stack anchored at the bottom of the viewport. */
+.hero-actions,
+.hero-social {
+  position: absolute;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+}
+.hero-actions { bottom: 188px; }
+.hero-social { bottom: 126px; }
+@media (max-width: 640px) {
+  .hero-actions { bottom: 214px; }
+  .hero-social { bottom: 138px; }
+}

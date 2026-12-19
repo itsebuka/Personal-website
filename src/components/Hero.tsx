@@ -121,7 +121,7 @@ export default function Home() {
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mb-6 sm:mb-8 w-full sm:w-auto">
+        <div className="hero-actions flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mb-6 sm:mb-8 w-full sm:w-auto">
           <MagneticButton>
             <Link
               href="/projects"
@@ -144,7 +144,7 @@ export default function Home() {
         </div>
 
         {/* Social icons */}
-        <div className="flex items-center gap-4 mb-7 sm:mb-0">
+        <div className="hero-social flex items-center gap-4 mb-7 sm:mb-0">
           <MagneticButton>
             <a href="https://github.com/itsebuka" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="p-3 rounded border border-[#222] text-zinc-600 hover:text-white hover:border-[#444] transition-all duration-200 block">
               <Github className="w-4 h-4" />
