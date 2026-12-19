@@ -182,18 +182,18 @@ export default function Certifications() {
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {certificates.map((cert) => (
             <motion.div
               key={cert.id}
               variants={itemVariants}
               onClick={() => setSelectedCert(cert)}
-              className="bg-[#111111] border border-[#222222] rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 hover:border-[#444444] transition-colors duration-200 cursor-pointer group hover:bg-[#141414]"
+              className="bg-[#111111] border border-[#222222] rounded-lg p-6 flex flex-col gap-5 hover:border-[#444444] transition-colors duration-200 cursor-pointer group hover:bg-[#141414]"
             >
               {/* Card top row: Brand Logo + Status badge */}
               <div className="flex items-center justify-between">
-                <div className="p-2 border border-[#2a2a2a] rounded-lg bg-[#1a1a1a] group-hover:border-[#444444] transition-colors flex items-center justify-center shrink-0">
+                <div className="p-3 border border-[#2a2a2a] rounded-lg bg-[#1a1a1a] group-hover:border-[#444444] transition-colors flex items-center justify-center shrink-0">
                   {renderLogo(cert.brand)}
                 </div>
 
@@ -216,7 +216,7 @@ export default function Certifications() {
 
               {/* Title & Issuer */}
               <div>
-                <h3 className="font-sans text-sm font-semibold text-white leading-snug group-hover:text-zinc-200 transition-colors">
+                <h3 className="font-sans text-base font-semibold text-white leading-snug group-hover:text-zinc-200 transition-colors">
                   {cert.title}
                 </h3>
                 <p className="font-sans text-xs text-zinc-500 mt-0.5">
@@ -225,7 +225,7 @@ export default function Certifications() {
               </div>
 
               {/* Description */}
-              <p className="font-sans text-xs text-zinc-400 leading-relaxed flex-1 line-clamp-3">
+              <p className="font-sans text-sm text-zinc-400 leading-relaxed flex-1 line-clamp-4">
                 {cert.description}
               </p>
 

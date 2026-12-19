@@ -82,7 +82,7 @@ export default function Skills() {
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
         >
           {specialties.map((item) => {
             const IconComp = item.icon;
@@ -90,14 +90,14 @@ export default function Skills() {
               <motion.div
                 variants={itemVariants}
                 key={item.title}
-                className="bg-[#111111] border border-[#222222] rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 hover:border-[#333333] transition-colors duration-200"
+                className="bg-[#111111] border border-[#222222] rounded-lg p-6 flex flex-col gap-5 hover:border-[#333333] transition-colors duration-200"
               >
                 {/* Icon + Title Header */}
                 <div className="flex items-center gap-3">
                   <div className="p-2 border border-[#2a2a2a] rounded bg-[#1a1a1a] shrink-0">
                     <IconComp className="w-5 h-5 text-zinc-300" />
                   </div>
-                  <h3 className="font-sans text-sm font-semibold text-white leading-snug">
+                  <h3 className="font-sans text-base font-semibold text-white leading-snug">
                     {item.title}
                   </h3>
                 </div>
@@ -119,7 +119,7 @@ export default function Skills() {
                 </div>
 
                 {/* Description */}
-                <p className="font-sans text-xs text-zinc-400 leading-relaxed">
+                <p className="font-sans text-sm text-zinc-400 leading-relaxed">
                   {item.description}
                 </p>
 
@@ -128,7 +128,7 @@ export default function Skills() {
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-sans text-[9px] text-zinc-400 px-2 py-0.5 bg-[#161616] border border-[#262626] rounded hover:text-white hover:border-[#444444] transition-colors duration-150"
+                      className="font-sans text-[10px] text-zinc-400 px-2.5 py-1 bg-[#161616] border border-[#262626] rounded hover:text-white hover:border-[#444444] transition-colors duration-150"
                     >
                       {tag}
                     </span>
