@@ -64,15 +64,15 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="min-h-full flex flex-col items-center justify-start sm:justify-center px-4 sm:px-6 py-8 sm:py-10 scroll-area"
+      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col items-center justify-start sm:justify-center px-6 py-10 sm:py-14 scroll-area"
     >
-      <div className="w-full max-w-4xl">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Section Heading & Introductory Essay */}
-        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-8">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
             My Skills
           </h2>
-          <p className="font-sans text-xs sm:text-sm text-zinc-400 mt-2.5 leading-relaxed font-normal">
+          <p className="font-sans text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
             As an Electrical &amp; Electronics Engineering undergraduate at Pan-Atlantic University, my academic coursework provides a strong foundation in core engineering principles. Beyond the classroom, I have developed practical hands-on technical skills across 3D CAD modeling, embedded firmware development, PCB layout, and agentic AI software engineering.
           </p>
         </div>
@@ -90,45 +90,50 @@ export default function Skills() {
               <motion.div
                 variants={itemVariants}
                 key={item.title}
-                className="bg-[#111111] border border-[#222222] rounded-lg p-6 flex flex-col gap-5 hover:border-[#333333] transition-colors duration-200"
+                className="bg-[#111111] border border-[#222222] rounded-xl p-6 sm:p-8 flex flex-col gap-5 hover:border-[#383838] transition-colors duration-200"
               >
                 {/* Icon + Title Header */}
-                <div className="flex items-center gap-3">
-                  <div className="p-2 border border-[#2a2a2a] rounded bg-[#1a1a1a] shrink-0">
-                    <IconComp className="w-5 h-5 text-zinc-300" />
+                <div className="flex items-center justify-between gap-4 border-b border-[#1f1f1f] pb-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-11 h-11 rounded-xl border border-[#2a2a2a] bg-[#161616] flex items-center justify-center shrink-0">
+                      <IconComp className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="font-sans text-lg font-semibold text-white leading-snug">
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="font-sans text-base font-semibold text-white leading-snug">
-                    {item.title}
-                  </h3>
+                  <span className="font-mono text-sm font-semibold text-purple-300 shrink-0">
+                    {item.competence}%
+                  </span>
                 </div>
 
-                {/* Thin Competence Progress Bar */}
-                <div className="flex flex-col gap-1 mt-0.5">
-                  <div className="flex items-center justify-between text-[10px]">
-                    <span className="font-sans text-zinc-500 font-medium">Competence</span>
-                    <span className="font-mono text-purple-300 font-semibold">{item.competence}%</span>
+                {/* Competence Progress Bar */}
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between text-[10px] uppercase tracking-widest">
+                    <span className="font-sans text-zinc-500 font-medium">Proficiency</span>
+                    <span className="font-sans text-zinc-500">{item.tags.length} capabilities</span>
                   </div>
-                  <div className="w-full h-1 bg-[#1a1a1a] border border-[#262626] rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-[#1a1a1a] border border-[#262626] rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${item.competence}%` }}
                       transition={{ duration: 0.8, ease: "easeOut" }}
-                      className="h-full bg-gradient-to-r from-purple-600 to-indigo-400 rounded-full"
+                      className="h-full bg-gradient-to-r from-purple-500 to-indigo-400 rounded-full"
                     />
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="font-sans text-sm text-zinc-400 leading-relaxed">
+                <p className="font-sans text-sm text-zinc-400 leading-relaxed flex-1">
                   {item.description}
                 </p>
 
                 {/* Skill tag badges */}
-                <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-[#1e1e1e] mt-auto">
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-sans text-[10px] text-zinc-400 px-2.5 py-1 bg-[#161616] border border-[#262626] rounded hover:text-white hover:border-[#444444] transition-colors duration-150"
+                      className="font-sans text-xs text-zinc-300 px-3 py-1 bg-[#181818] border border-[#282828] rounded-md hover:text-white hover:border-[#444444] transition-colors duration-150"
                     >
                       {tag}
                     </span>

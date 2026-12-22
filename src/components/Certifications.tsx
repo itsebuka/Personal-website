@@ -164,88 +164,88 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="min-h-full flex flex-col items-center justify-start sm:justify-center px-4 sm:px-6 py-8 sm:py-10 scroll-area"
+      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col items-center justify-start sm:justify-center px-6 py-10 sm:py-14 scroll-area"
     >
-      <div className="w-full max-w-6xl">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Section heading */}
-        <div className="text-center mb-6 sm:mb-7">
+        <div className="text-center mb-10 sm:mb-12">
           <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
             Certifications
           </h2>
-          <p className="font-sans text-xs sm:text-sm text-zinc-500 mt-1.5">
+          <p className="font-sans text-sm sm:text-base text-zinc-400 mt-3 max-w-2xl mx-auto">
             Verified credentials and professional qualifications.
           </p>
         </div>
 
-        {/* 3-Column Card Grid (Matching Skills & Achievements Layout) */}
+        {/* 3-Column Card Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
         >
           {certificates.map((cert) => (
             <motion.div
               key={cert.id}
               variants={itemVariants}
               onClick={() => setSelectedCert(cert)}
-              className="bg-[#111111] border border-[#222222] rounded-lg p-7 min-h-[330px] flex flex-col gap-5 hover:border-[#444444] transition-colors duration-200 cursor-pointer group hover:bg-[#141414]"
+              className="bg-[#111111] border border-[#222222] rounded-xl p-6 sm:p-7 flex flex-col gap-5 hover:border-[#444444] transition-colors duration-200 cursor-pointer group hover:bg-[#141414]"
             >
               {/* Card top row: Brand Logo + Status badge */}
-              <div className="flex items-center justify-between">
-                <div className="p-3 border border-[#2a2a2a] rounded-lg bg-[#1a1a1a] group-hover:border-[#444444] transition-colors flex items-center justify-center shrink-0">
+              <div className="flex items-center justify-between gap-3">
+                <div className="h-12 px-3 border border-[#2a2a2a] rounded-xl bg-[#161616] group-hover:border-[#444444] transition-colors flex items-center justify-center shrink-0">
                   {renderLogo(cert.brand)}
                 </div>
 
                 {cert.status === "coming-soon" ? (
-                  <span className="font-sans text-[9px] uppercase tracking-wider bg-purple-500/10 border border-purple-500/20 text-purple-300/90 px-1.5 py-0.5 rounded-full flex items-center gap-1 font-normal shrink-0 transform scale-75 origin-right">
-                    <Sparkles className="w-2.5 h-2.5 text-purple-400" />
-                    Coming Soon!
+                  <span className="font-sans text-[10px] uppercase tracking-wider bg-purple-500/10 border border-purple-500/25 text-purple-300 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shrink-0">
+                    <Sparkles className="w-3 h-3 text-purple-400" />
+                    Coming Soon
                   </span>
                 ) : cert.status === "in-progress" ? (
-                  <span className="font-sans text-[9px] uppercase tracking-wider bg-purple-500/10 border border-purple-500/20 text-purple-300/90 px-1.5 py-0.5 rounded-full flex items-center gap-1 font-normal shrink-0 transform scale-75 origin-right">
-                    <Clock className="w-2.5 h-2.5 text-purple-400" />
+                  <span className="font-sans text-[10px] uppercase tracking-wider bg-purple-500/10 border border-purple-500/25 text-purple-300 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shrink-0">
+                    <Clock className="w-3 h-3 text-purple-400" />
                     In Progress
                   </span>
                 ) : (
-                  <span className="font-sans text-[9px] text-zinc-600 tracking-widest uppercase font-mono">
-                    {cert.id}
+                  <span className="font-mono text-[10px] text-zinc-500 tracking-wider uppercase text-right">
+                    {cert.year}
                   </span>
                 )}
               </div>
 
               {/* Title & Issuer */}
               <div>
-                <h3 className="font-sans text-base font-semibold text-white leading-snug group-hover:text-zinc-200 transition-colors">
+                <h3 className="font-sans text-base sm:text-lg font-semibold text-white leading-snug group-hover:text-zinc-200 transition-colors">
                   {cert.title}
                 </h3>
-                <p className="font-sans text-xs text-zinc-500 mt-0.5">
+                <p className="font-sans text-xs text-zinc-500 mt-1">
                   {cert.issuer} · {cert.year}
                 </p>
               </div>
 
-              {/* Description */}
-              <p className="font-sans text-sm text-zinc-400 leading-relaxed flex-1 line-clamp-4">
+              {/* Description (unclipped so text never cuts off mid-line) */}
+              <p className="font-sans text-sm text-zinc-400 leading-relaxed flex-1">
                 {cert.description}
               </p>
 
               {/* Card Footer action row */}
-              <div className="flex items-center justify-between pt-3 border-t border-[#1e1e1e] mt-auto">
+              <div className="flex items-center justify-between pt-4 border-t border-[#1e1e1e] mt-auto">
                 <span className="flex items-center gap-1.5 font-sans text-xs text-zinc-400 group-hover:text-white transition-colors">
                   <FileText className="w-3.5 h-3.5" />
                   View Details
                 </span>
-                <span className="flex items-center gap-1 font-sans text-[10px] text-zinc-500 group-hover:text-zinc-300 transition-colors">
+                <span className="flex items-center gap-1.5 font-sans text-xs text-zinc-500 group-hover:text-zinc-300 transition-colors">
                   {cert.status === "coming-soon" ? (
-                    <span className="text-purple-300/80 font-normal text-[9px] flex items-center gap-1">
-                      <Sparkles className="w-2.5 h-2.5 text-purple-400" />
+                    <span className="text-purple-300/90 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-purple-400" />
                       Incoming
                     </span>
                   ) : cert.status === "in-progress" ? (
-                    <span className="text-purple-300/80 font-normal text-[9px]">Active Course</span>
+                    <span className="text-purple-300/90">Active Course</span>
                   ) : (
                     <>
-                      <Layers className="w-3 h-3" />
+                      <Layers className="w-3.5 h-3.5" />
                       {cert.files.length === 1 ? "1 Document" : `${cert.files.length} Docs`}
                     </>
                   )}

@@ -114,15 +114,18 @@ export default function Achievements() {
   return (
     <section
       id="achievements"
-      className="min-h-full flex flex-col items-center justify-start sm:justify-center px-4 sm:px-6 py-8 sm:py-10 scroll-area"
+      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col items-center justify-start px-6 py-10 sm:py-14 scroll-area"
     >
-      <div className="w-full max-w-5xl">
+      <div className="w-full max-w-7xl mx-auto">
 
         {/* Section heading */}
-        <div className="text-center mb-6 sm:mb-7">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        <div className="text-center mb-10 sm:mb-12">
+          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
             Credentials &amp; Achievements
           </h2>
+          <p className="font-sans text-sm sm:text-base text-zinc-400 mt-3 max-w-2xl mx-auto">
+            Leadership roles, academic honors, and athletic milestones.
+          </p>
         </div>
 
         {/* Responsive Grid */}
@@ -130,7 +133,7 @@ export default function Achievements() {
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
         >
           {achievementsList.map((item) => {
             const IconComp = item.icon;
@@ -138,39 +141,39 @@ export default function Achievements() {
               <motion.div
                 variants={itemVariants}
                 key={item.id}
-                className="bg-[#111111] border border-[#222222] rounded-lg p-6 flex flex-col gap-5 hover:border-[#333333] transition-colors duration-200"
+                className="bg-[#111111] border border-[#222222] rounded-xl p-6 flex flex-col gap-5 hover:border-[#383838] transition-colors duration-200"
               >
                 {/* Icon + Timeframe row */}
-                <div className="flex items-center justify-between">
-                  <div className="p-3 border border-[#2a2a2a] rounded bg-[#1a1a1a]">
-                    <IconComp className="w-6 h-6 text-zinc-300" />
+                <div className="flex items-center justify-between gap-3">
+                  <div className="w-11 h-11 rounded-xl border border-[#2a2a2a] bg-[#161616] flex items-center justify-center shrink-0">
+                    <IconComp className="w-5 h-5 text-white" />
                   </div>
-                  <span className="font-sans text-xs font-semibold text-zinc-400 border border-[#262626] bg-[#161616] px-2.5 py-0.5 rounded-full">
+                  <span className="font-mono text-xs text-zinc-400 border border-[#262626] bg-[#161616] px-2.5 py-0.5 rounded-full">
                     {item.timeframe}
                   </span>
                 </div>
 
                 {/* Title & Issuer */}
                 <div>
-                  <h3 className="font-sans text-base font-bold text-white leading-snug">
+                  <h3 className="font-sans text-base sm:text-lg font-semibold text-white leading-snug">
                     {item.title}
                   </h3>
-                  <p className="font-sans text-xs text-zinc-500 mt-0.5">
+                  <p className="font-sans text-xs text-zinc-500 mt-1">
                     {item.issuer}
                   </p>
                 </div>
 
                 {/* Description */}
-                  <p className="font-sans text-sm text-zinc-400 leading-relaxed flex-1">
+                <p className="font-sans text-sm text-zinc-400 leading-relaxed flex-1">
                   {item.description}
                 </p>
 
                 {/* Footer row */}
-                <div className="flex items-center justify-between pt-3 border-t border-[#1e1e1e]">
-                  <span className="font-sans text-[10px] text-zinc-600 uppercase tracking-widest">
-                    RECORD VERIFIED
+                <div className="flex items-center justify-between pt-4 border-t border-[#1e1e1e] mt-auto">
+                  <span className="font-sans text-[10px] text-zinc-500 uppercase tracking-widest">
+                    Record Verified
                   </span>
-                  <span className="flex items-center gap-1.5 font-sans text-[10px] text-zinc-400">
+                  <span className="flex items-center gap-1.5 font-sans text-xs text-zinc-400">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Verified
                   </span>
