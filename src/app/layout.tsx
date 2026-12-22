@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import FilmGrain from "@/components/FilmGrain";
 import { ThemeProvider } from "@/context/ThemeContext";
 
-const inter = Inter({
+const corbelFallback = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-corbel-fallback",
   display: "swap",
 });
 
@@ -39,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} h-full`}>
+    <html lang="en" className={`${corbelFallback.variable} h-full`}>
       <body className="font-sans h-full overflow-hidden antialiased">
         <ThemeProvider>
           <FilmGrain />
