@@ -91,7 +91,7 @@ export default function Home() {
   return (
     <section
       id="home"
-      className="min-h-full flex flex-col items-center justify-between px-4 sm:px-6 text-center relative overflow-hidden pt-12 sm:pt-16 pb-10 scroll-area"
+      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col items-center justify-between px-4 sm:px-6 text-center relative overflow-hidden pt-12 sm:pt-16 pb-10 scroll-area"
     >
       <WireframeBackground />
 
