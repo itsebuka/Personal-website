@@ -50,7 +50,7 @@ function Icosahedron() {
 
 export default function WireframeBackground() {
   return (
-    <div className="absolute inset-0 z-[-1] pointer-events-none opacity-60 overflow-hidden">
+    <div className="absolute inset-0 z-0 pointer-events-none opacity-60 overflow-hidden">
       <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
         <Icosahedron />
       </Canvas>

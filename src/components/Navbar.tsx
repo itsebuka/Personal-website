@@ -13,7 +13,7 @@ const navItems = [
   { name: "Experience",   href: "/experience" },
   { name: "Projects",     href: "/projects" },
   { name: "Achievements", href: "/achievements" },
-  { name: "Certifications", href: "/contact" },
+  { name: "Certifications", href: "/certifications" },
 ];
 
 export default function Navbar() {

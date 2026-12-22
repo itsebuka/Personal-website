@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Github, Linkedin, Twitter, FileText, Send, CheckCircle2, Mail } from "lucide-react";
+import { Github, Linkedin, Twitter, FileText, Send, CheckCircle2, Mail, Copy, Check } from "lucide-react";
 
 // Inline SVG icons for platforms not in lucide-react
 const TelegramIcon = ({ className }: { className?: string }) => (
@@ -26,23 +26,28 @@ import Image from "next/image";
 import MagneticButton from "./MagneticButton";
 import WireframeBackground from "./WireframeBackground";
 
+const CONTACT_EMAIL = "eleogujoseph007@gmail.com";
+const FORMSPREE_URL = process.env.NEXT_PUBLIC_FORMSPREE_URL || "";
+
 const roles = [
-  "Electronics",
-  "PCB Design",
-  "RF Systems (intended)",
-  "Hardware Design (intended)",
-  "Embedded Systems (intended)",
+  "PCB Design & Prototyping",
+  "Embedded Systems & Firmware",
+  "Power & Grid Engineering",
+  "3D CAD & Hardware Design",
+  "Applied AI Engineering",
 ];
 
 export default function Home() {
   const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
+  const [displayText, setDisplayText] = useState(roles[0]);
   const [isDeleting, setIsDeleting] = useState(false);
   const [typingSpeed, setTypingSpeed] = useState(100);
 
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [feedbackText, setFeedbackText] = useState("Opening mail client...");
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Typewriter effect
   useEffect(() => {
@@ -50,15 +55,15 @@ export default function Home() {
     const currentFullRole = roles[roleIndex];
     const handleType = () => {
       if (!isDeleting) {
-        setDisplayText(currentFullRole.substring(0, displayText.length + 1));
-        setTypingSpeed(100);
         if (displayText === currentFullRole) {
           timer = setTimeout(() => setIsDeleting(true), 2000);
           return;
         }
+        setDisplayText(currentFullRole.substring(0, displayText.length + 1));
+        setTypingSpeed(90);
       } else {
         setDisplayText(currentFullRole.substring(0, displayText.length - 1));
-        setTypingSpeed(50);
+        setTypingSpeed(45);
         if (displayText === "") {
           setIsDeleting(false);
           setRoleIndex((prev) => (prev + 1) % roles.length);
@@ -71,17 +76,46 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, [displayText, isDeleting, roleIndex, typingSpeed]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!message.trim()) return;
     setIsSubmitting(true);
 
+    if (FORMSPREE_URL) {
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ message, email: CONTACT_EMAIL }),
+        });
+        if (res.ok) {
+          setFeedbackText("Message sent! I'll get back to you soon.");
+          setIsSuccess(true);
+          setMessage("");
+          setIsSubmitting(false);
+          setTimeout(() => setIsSuccess(false), 5000);
+          return;
+        }
+      } catch {
+        // Fall through to mailto fallback if network request fails
+      }
+    }
+
     const subject = encodeURIComponent("Portfolio Inquiry / Message");
     const body = encodeURIComponent(message);
-    const mailtoUrl = `mailto:eleogujoseph007@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
-    window.location.href = mailtoUrl;
-
+    setFeedbackText("Opening mail client...");
     setIsSuccess(true);
     setMessage("");
     setIsSubmitting(false);
@@ -91,14 +125,14 @@ export default function Home() {
   return (
     <section
       id="home"
-      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col items-center justify-between px-4 sm:px-6 text-center relative overflow-hidden pt-12 sm:pt-16 pb-10 scroll-area"
+      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] isolate flex flex-col items-center justify-between px-4 sm:px-6 text-center relative overflow-hidden pt-12 sm:pt-16 pb-10 scroll-area"
     >
       <WireframeBackground />
 
       {/* ── Centre Content ───────────────────────────── */}
       <div className="w-full max-w-4xl flex flex-col items-center justify-center flex-1 z-10 my-auto">
         {/* Avatar circle */}
-        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-[#2a2a2a] overflow-hidden mb-7 sm:mb-9 select-none shrink-0">
+        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-[#2a2a2a] overflow-hidden mb-6 sm:mb-8 select-none shrink-0">
           <Image
             src="/avatar.png"
             alt="Ebuka Eleogu"
@@ -109,9 +143,14 @@ export default function Home() {
           />
         </div>
 
+        {/* Concise positioning eyebrow */}
+        <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.2em] text-zinc-400 mb-3">
+          Electrical &amp; Electronics Engineering
+        </p>
+
         {/* Main heading */}
         <h1 className="font-serif text-4xl sm:text-7xl md:text-8xl font-bold text-white mb-4 sm:mb-5 tracking-tight leading-tight">
-          Ebuka&apos;s Portfolio
+          Ebuka Eleogu
         </h1>
 
         {/* Typewriter subtitle */}
@@ -224,10 +263,32 @@ export default function Home() {
           {isSuccess && (
             <div className="absolute inset-0 bg-[#0a0a0a]/95 rounded-lg flex items-center justify-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-white" />
-              <span className="font-sans text-xs sm:text-sm text-white font-medium">Opening mail client...</span>
+              <span className="font-sans text-xs sm:text-sm text-white font-medium">{feedbackText}</span>
             </div>
           )}
         </form>
+
+        {/* Direct copy-email action */}
+        <div className="flex items-center justify-center gap-2 mt-3">
+          <span className="font-sans text-xs text-zinc-500">or email directly:</span>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-300 hover:text-white border border-[#222222] hover:border-[#444444] bg-[#111111] px-2.5 py-1 rounded-md transition-colors duration-150 cursor-pointer"
+          >
+            {copiedEmail ? (
+              <>
+                <Check className="w-3 h-3 text-emerald-400" />
+                Copied!
+              </>
+            ) : (
+              <>
+                <Copy className="w-3 h-3" />
+                {CONTACT_EMAIL}
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </section>
   );

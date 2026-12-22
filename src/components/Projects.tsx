@@ -98,6 +98,34 @@ const itemVariants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
+const PROJECT_VISUAL_META: Record<string, { label: string; accent: string; videoSrc?: string }> = {
+  "robotic-arm": {
+    label: "3-Axis · Servo Build",
+    accent: "from-zinc-900 via-[#161616] to-[#0d0d0d]",
+    videoSrc: "/files/robotic-arm/robotic_arm_1.mp4",
+  },
+  "hardware-archive": {
+    label: "19 F3D · 2 STL Models",
+    accent: "from-orange-950/30 via-[#131313] to-[#0d0d0d]",
+  },
+  "pcb-design-core": {
+    label: "3 KiCad Boards · 2-Layer",
+    accent: "from-blue-950/40 via-[#111824] to-[#0d0d0d]",
+  },
+  "voltage-stability-model": {
+    label: "Python · Scikit-learn",
+    accent: "from-emerald-950/30 via-[#111513] to-[#0d0d0d]",
+  },
+  "apollo-clinical-ai": {
+    label: "Offline RAG · <4.5GB RAM",
+    accent: "from-purple-950/40 via-[#14111a] to-[#0d0d0d]",
+  },
+  "poseidon-ikeja-grid-map": {
+    label: "25,306 Assets · SCADA GIS",
+    accent: "from-cyan-950/35 via-[#0f161a] to-[#0d0d0d]",
+  },
+};
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<StaticProject | null>(null);
 
@@ -127,6 +155,7 @@ export default function Projects() {
           {projects.map((project: StaticProject, index: number) => {
             const IconComp = project.icon;
             const techList = project.tech || [];
+            const visualMeta = PROJECT_VISUAL_META[project.id];
 
             return (
               <motion.div
@@ -136,33 +165,59 @@ export default function Projects() {
                 className="bg-[#111111] border border-[#222222] rounded-xl overflow-hidden flex flex-col cursor-pointer hover:border-[#444444] transition-all duration-200 group hover:bg-[#141414]"
               >
                 {/* Card visual header */}
-                <div className="h-28 bg-[#0d0d0d] border-b border-[#1e1e1e] flex items-center justify-center relative overflow-hidden">
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 opacity-20"
-                    style={{
-                      backgroundImage: "radial-gradient(#555 1px, transparent 1px)",
-                      backgroundSize: "16px 16px",
-                    }}
-                  />
-                  <div className="relative w-14 h-14 rounded-2xl border border-[#2a2a2a] bg-[#161616] flex items-center justify-center group-hover:border-[#444444] transition-colors duration-200">
-                    <IconComp className="w-7 h-7 text-zinc-300 group-hover:text-white transition-colors duration-200" />
-                  </div>
+                <div
+                  className={`h-36 bg-gradient-to-br ${
+                    visualMeta?.accent ?? "from-[#141414] to-[#0d0d0d]"
+                  } border-b border-[#1e1e1e] flex items-center justify-center relative overflow-hidden`}
+                >
+                  {visualMeta?.videoSrc ? (
+                    <>
+                      <video
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-75 group-hover:scale-105 transition-all duration-300"
+                        src={`${visualMeta.videoSrc}#t=1.0`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d]/85 via-[#0d0d0d]/25 to-[#0d0d0d]/45" />
+                    </>
+                  ) : (
+                    <>
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 opacity-20"
+                        style={{
+                          backgroundImage: "radial-gradient(#666 1px, transparent 1px)",
+                          backgroundSize: "16px 16px",
+                        }}
+                      />
+                      <div className="relative w-14 h-14 rounded-2xl border border-[#2a2a2a] bg-[#161616]/90 flex items-center justify-center group-hover:border-[#444444] transition-colors duration-200">
+                        <IconComp className="w-7 h-7 text-zinc-200 group-hover:text-white transition-colors duration-200" />
+                      </div>
+                    </>
+                  )}
 
                   {/* Clean index label */}
-                  <span className="absolute top-3 left-3.5 font-mono text-[10px] text-zinc-500 tracking-widest">
+                  <span className="absolute top-3 left-3.5 font-mono text-[10px] text-zinc-300/80 tracking-widest bg-black/40 px-2 py-0.5 rounded">
                     0{index + 1}
                   </span>
 
+                  {/* Key engineering spec chip */}
+                  {visualMeta?.label && (
+                    <span className="absolute bottom-2.5 left-3.5 font-mono text-[10px] text-zinc-300 bg-black/55 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-sm">
+                      {visualMeta.label}
+                    </span>
+                  )}
+
                   {/* Badges */}
                   {project.badge && (
-                    <span className="absolute top-2.5 right-3 font-sans text-[10px] uppercase tracking-wider bg-purple-500/10 text-purple-300 px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-500/25">
-                      <Sparkles className="w-2.5 h-2.5 text-purple-400" />
+                    <span className="absolute top-2.5 right-3 font-sans text-[10px] uppercase tracking-wider bg-purple-500/15 text-purple-200 px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-500/30 backdrop-blur-sm">
+                      <Sparkles className="w-2.5 h-2.5 text-purple-300" />
                       {project.badge}
                     </span>
                   )}
                   {project.videos && project.videos.length > 0 && (
-                    <span className="absolute top-2.5 right-3 font-sans text-[10px] bg-white/10 text-white px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-white/20">
+                    <span className="absolute top-2.5 right-3 font-sans text-[10px] bg-black/55 text-white px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-white/20 backdrop-blur-sm">
                       <Video className="w-3 h-3" />
                       {project.videos.length} Videos
                     </span>
