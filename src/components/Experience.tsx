@@ -157,7 +157,7 @@ const secondaryDocs: SecondaryDoc[] = [
     status: "pending",
     stats: [
       { label: "Graduation Set", value: "2023" },
-      { label: "UTME Score", value: "275" },
+      { label: "UTME Score", value: "277" },
       { label: "WASSCE Profile", value: "Distinction" },
       { label: "Status", value: "Photo Uploading Soon" },
     ],

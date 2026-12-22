@@ -12,9 +12,10 @@ const corbelFallback = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "Ebuka's Portfolio",
+  metadataBase: new URL("https://ebuka-personal-website.vercel.app"),
+  title: "Ebuka Eleogu — Electrical & Electronics Engineering Portfolio",
   description:
-    "Portfolio of Ebuka Eleogu. Specialized in multilayer PCB design, RF signal intelligence, embedded C++ firmware, and defense systems prototyping.",
+    "Portfolio of Ebuka Eleogu. Specialized in multilayer PCB design, RF signal intelligence, embedded C++ firmware, and hardware systems prototyping.",
   keywords: [
     "Ebuka Eleogu Portfolio",
     "Hardware Systems",
@@ -25,6 +26,29 @@ export const metadata: Metadata = {
     "Defense Tech Prototyping Nigeria",
   ],
   authors: [{ name: "Ebuka Eleogu" }],
+  openGraph: {
+    title: "Ebuka Eleogu — Electrical & Electronics Engineering",
+    description:
+      "Multilayer PCB design, embedded C++ firmware, 3D CAD prototyping, power grid systems, and applied AI.",
+    url: "/",
+    siteName: "Ebuka Eleogu",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Ebuka Eleogu — Electrical & Electronics Engineering Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ebuka Eleogu — Electrical & Electronics Engineering",
+    description:
+      "Multilayer PCB design, embedded C++ firmware, 3D CAD prototyping, power grid systems, and applied AI.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({

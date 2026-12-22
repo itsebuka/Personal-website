@@ -1,48 +1,71 @@
 "use client";
 
-import { Cpu, Radio, CircuitBoard, Globe } from "lucide-react";
+import Link from "next/link";
+import { Cpu, Radio, CircuitBoard, Globe, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 
+interface ProofLink {
+  label: string;
+  href: string;
+}
+
 interface Specialty {
   title: string;
-  competence: number;
+  focus: string;
   description: string;
   tags: string[];
+  proof: ProofLink[];
   icon: LucideIcon;
 }
 
 const specialties: Specialty[] = [
   {
     title: "Hardware Design & CAD",
-    competence: 65,
+    focus: "Mechanical & Enclosures",
     description:
       "Modeling custom hardware enclosures and mechanical components in Fusion 360, focusing on 3D enclosure tolerancing, component fitment, and thermal considerations.",
     tags: ["Fusion 360", "3D CAD Modeling", "Enclosure Tolerances", "Component Fitment", "Thermal Considerations"],
+    proof: [
+      { label: "Hardware Archive", href: "/projects/hardware-archive" },
+      { label: "3DOF Robotic Arm", href: "/projects/robotic-arm" },
+    ],
     icon: Cpu,
   },
   {
     title: "Embedded Systems",
-    competence: 55,
+    focus: "Firmware & Microcontrollers",
     description:
       "Developing low-latency sensor interfaces and firmware drivers for STM32 and ESP32 microcontrollers. Writing bare-metal C/C++ code, configuring hardware interrupts, timers, and peripheral communications (SPI, I2C, UART).",
     tags: ["STM32", "C / C++", "ESP32", "Bare Metal Firmware", "I2C / SPI / UART", "Sensor Interfaces"],
+    proof: [
+      { label: "3DOF Robotic Arm", href: "/projects/robotic-arm" },
+      { label: "PCB Design Core", href: "/projects/pcb-design-core" },
+    ],
     icon: CircuitBoard,
   },
   {
     title: "PCB Design & Prototyping",
-    competence: 70,
+    focus: "Schematics to Fabrication",
     description:
       "End-to-end PCB design in KiCad from schematic capture to manufacturable board layout, including analogue and digital routing rules, BOM optimization, and hardware component sourcing.",
     tags: ["KiCad", "Schematic Capture", "PCB Layout", "BOM Optimization & Sourcing", "Multilayer Routing"],
+    proof: [
+      { label: "PCB Design Core", href: "/projects/pcb-design-core" },
+    ],
     icon: Radio,
   },
   {
-    title: "Agentic AI Coding",
-    competence: 85,
+    title: "Applied AI & Full-Stack",
+    focus: "RAG, ML & Web Systems",
     description:
-      "Building modern web applications using React, Next.js, and TypeScript, supercharged by AI coding agents. I utilize agentic developer workflows to accelerate UI engineering, automate component architecture, and streamline full-stack web builds.",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "AI Coding Agents", "Agentic Workflows", "Prompt Engineering", "HTML & CSS"],
+      "Building modern web applications using React, Next.js, and TypeScript, alongside Python ML and retrieval-augmented generation (RAG) systems designed for real-world deployment.",
+    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Python", "RAG Architecture", "AI Coding Agents", "Prompt Engineering"],
+    proof: [
+      { label: "Apollo Clinical AI", href: "/projects/apollo-clinical-ai" },
+      { label: "Poseidon Grid Map", href: "/projects/poseidon-ikeja-grid-map" },
+      { label: "Voltage Stability Model", href: "/projects/voltage-stability-model" },
+    ],
     icon: Globe,
   },
 ];
@@ -73,7 +96,7 @@ export default function Skills() {
             My Skills
           </h2>
           <p className="font-sans text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
-            As an Electrical &amp; Electronics Engineering undergraduate at Pan-Atlantic University, my academic coursework provides a strong foundation in core engineering principles. Beyond the classroom, I have developed practical hands-on technical skills across 3D CAD modeling, embedded firmware development, PCB layout, and agentic AI software engineering.
+            As an Electrical &amp; Electronics Engineering undergraduate at Pan-Atlantic University, my academic coursework grounds me in core engineering principles. Beyond the classroom, I build across 3D CAD, embedded firmware, PCB layout, and applied AI software — backed by shipped projects below.
           </p>
         </div>
 
@@ -98,29 +121,18 @@ export default function Skills() {
                     <div className="w-11 h-11 rounded-xl border border-[#2a2a2a] bg-[#161616] flex items-center justify-center shrink-0">
                       <IconComp className="w-5 h-5 text-white" />
                     </div>
-                    <h3 className="font-sans text-lg font-semibold text-white leading-snug">
-                      {item.title}
-                    </h3>
+                    <div className="min-w-0">
+                      <h3 className="font-sans text-lg font-semibold text-white leading-snug">
+                        {item.title}
+                      </h3>
+                      <span className="font-sans text-xs text-zinc-500 block mt-0.5">
+                        {item.focus}
+                      </span>
+                    </div>
                   </div>
-                  <span className="font-mono text-sm font-semibold text-purple-300 shrink-0">
-                    {item.competence}%
+                  <span className="font-mono text-[11px] text-zinc-500 shrink-0">
+                    {item.tags.length} tools
                   </span>
-                </div>
-
-                {/* Competence Progress Bar */}
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-widest">
-                    <span className="font-sans text-zinc-500 font-medium">Proficiency</span>
-                    <span className="font-sans text-zinc-500">{item.tags.length} capabilities</span>
-                  </div>
-                  <div className="w-full h-1.5 bg-[#1a1a1a] border border-[#262626] rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${item.competence}%` }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                      className="h-full bg-gradient-to-r from-purple-500 to-indigo-400 rounded-full"
-                    />
-                  </div>
                 </div>
 
                 {/* Description */}
@@ -129,7 +141,7 @@ export default function Skills() {
                 </p>
 
                 {/* Skill tag badges */}
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-[#1e1e1e] mt-auto">
+                <div className="flex flex-wrap gap-2">
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
@@ -137,6 +149,23 @@ export default function Skills() {
                     >
                       {tag}
                     </span>
+                  ))}
+                </div>
+
+                {/* Related project proof links */}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-[#1e1e1e] mt-auto">
+                  <span className="font-sans text-[10px] uppercase tracking-widest text-zinc-500">
+                    Applied in
+                  </span>
+                  {item.proof.map((p) => (
+                    <Link
+                      key={p.href}
+                      href={p.href}
+                      className="inline-flex items-center gap-1 font-sans text-xs font-medium text-zinc-300 hover:text-white transition-colors"
+                    >
+                      {p.label}
+                      <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                    </Link>
                   ))}
                 </div>
               </motion.div>
