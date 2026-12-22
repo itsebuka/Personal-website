@@ -39,10 +39,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
-      <body
-        className={`${inter.variable} ${playfair.variable} font-sans h-full overflow-hidden antialiased`}
-      >
+    <html lang="en" className={`${inter.variable} ${playfair.variable} h-full`}>
+      <body className="font-sans h-full overflow-hidden antialiased">
         <ThemeProvider>
           <FilmGrain />
           <div className="flex flex-col h-full">

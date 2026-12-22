@@ -420,102 +420,131 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="min-h-full flex flex-col items-center justify-start sm:justify-center px-3 sm:px-4 py-5 sm:py-7 scroll-area"
+      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col items-center justify-start px-6 py-10 sm:py-14 scroll-area"
     >
-      <div className="w-full max-w-[1600px]">
+      <div className="w-full max-w-5xl mx-auto">
         {/* Section heading */}
-        <div className="text-center mb-5">
+        <div className="text-center mb-10 sm:mb-12">
           <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
             My Professional Timeline
           </h2>
-          <p className="font-sans text-sm sm:text-base text-zinc-500 mt-2">
-            Click any tile to view full academic records, documents &amp; experience details.
+          <p className="font-sans text-sm sm:text-base text-zinc-400 mt-3 max-w-2xl mx-auto">
+            Click any milestone to view full academic records, documents &amp; experience details.
           </p>
         </div>
 
-        {/* Responsive Grid — 1 col mobile → 2 col tablet → 5 col desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Clean Vertical Timeline — no orphan slots */}
+        <div className="relative flex flex-col gap-5 sm:gap-6">
+          {/* Vertical rail */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block absolute left-[17px] top-6 bottom-6 w-px bg-[#222222]"
+          />
+
           {professionalLog.map((role) => (
             <div
               key={role.id}
-              onClick={() => {
-                setSelectedRole(role);
-                setActiveSemIndex(0);
-                setActiveSecDocIndex(0);
-                setIsZoomed(false);
-              }}
-              className="bg-[#111111] border border-[#222222] rounded-lg p-5 flex flex-col gap-4 hover:border-[#444444] transition-all duration-200 cursor-pointer group hover:bg-[#141414]"
+              className="relative sm:pl-12 group"
             >
-              {/* Period badge + active indicator */}
-              <div className="flex items-center justify-between">
-                <span className="font-sans text-[10px] text-zinc-500 tracking-widest uppercase">
-                  {role.period}
-                </span>
-                {role.active && (
-                  <span className="flex items-center gap-1 font-sans text-[9px] uppercase tracking-wider text-purple-300/90 bg-purple-500/10 border border-purple-500/20 px-1.5 py-0.5 rounded-full font-normal transform scale-75 origin-right">
-                    <span className="w-1 h-1 rounded-full bg-purple-400 animate-pulse" />
-                    Active
-                  </span>
-                )}
+              {/* Timeline node */}
+              <div
+                aria-hidden="true"
+                className={`hidden sm:flex items-center justify-center absolute left-0 top-7 w-9 h-9 rounded-full border transition-colors duration-200 ${
+                  role.active
+                    ? "bg-[#111111] border-purple-500/40"
+                    : "bg-[#111111] border-[#2a2a2a] group-hover:border-[#444444]"
+                }`}
+              >
+                <span
+                  className={`w-2.5 h-2.5 rounded-full ${
+                    role.active
+                      ? "bg-purple-400 animate-pulse"
+                      : "bg-zinc-600 group-hover:bg-zinc-300 transition-colors"
+                  }`}
+                />
               </div>
 
-              {/* Logo + Title & Company */}
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 p-1.5 rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] flex items-center justify-center shrink-0 group-hover:border-[#555]">
-                  <Image
-                    src={role.logo}
-                    alt={`${role.company} Logo`}
-                    width={32}
-                    height={32}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-sans text-sm font-bold text-white leading-snug group-hover:text-zinc-200 transition-colors">
-                    {role.title}
-                  </h3>
-                  {role.websiteUrl ? (
-                    <a
-                      href={role.websiteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="font-sans text-xs text-zinc-500 hover:text-white transition-colors inline-flex items-center gap-1 mt-0.5 group/link"
-                    >
-                      @ {role.company}
-                      <ExternalLink className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity" />
-                    </a>
-                  ) : (
-                    <p className="font-sans text-xs text-zinc-500 mt-0.5">
-                      @ {role.company}
-                    </p>
-                  )}
-                </div>
-              </div>
+              <div
+                onClick={() => {
+                  setSelectedRole(role);
+                  setActiveSemIndex(0);
+                  setActiveSecDocIndex(0);
+                  setIsZoomed(false);
+                }}
+                className="bg-[#111111] border border-[#222222] rounded-xl p-5 sm:p-6 flex flex-col gap-4 hover:border-[#444444] hover:bg-[#141414] transition-all duration-200 cursor-pointer"
+              >
+                {/* Top row: Logo + Title/Company + Period/Status */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="w-11 h-11 p-1.5 rounded-xl border border-[#2a2a2a] bg-[#161616] flex items-center justify-center shrink-0 group-hover:border-[#555555] transition-colors">
+                      <Image
+                        src={role.logo}
+                        alt={`${role.company} Logo`}
+                        width={36}
+                        height={36}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-sans text-base sm:text-lg font-semibold text-white leading-snug group-hover:text-zinc-200 transition-colors">
+                        {role.title}
+                      </h3>
+                      {role.websiteUrl ? (
+                        <a
+                          href={role.websiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="font-sans text-xs sm:text-sm text-zinc-400 hover:text-white transition-colors inline-flex items-center gap-1 mt-0.5 group/link"
+                        >
+                          @ {role.company}
+                          <ExternalLink className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity" />
+                        </a>
+                      ) : (
+                        <p className="font-sans text-xs sm:text-sm text-zinc-400 mt-0.5">
+                          @ {role.company}
+                        </p>
+                      )}
+                    </div>
+                  </div>
 
-              {/* Bullet points — limit to 2 on desktop to keep cards short */}
-              <ul className="flex flex-col gap-1.5">
-                {role.bullets.slice(0, 2).map((bullet, i) => (
-                  <li key={i} className="flex items-start gap-1.5">
-                    <CheckSquare className="w-3 h-3 text-zinc-600 mt-0.5 shrink-0" />
-                    <span className="font-sans text-xs text-zinc-400 leading-relaxed">
-                      {bullet}
+                  <div className="flex items-center gap-2 shrink-0 sm:pt-0.5">
+                    <span className="font-mono text-xs text-zinc-500 tracking-wide uppercase">
+                      {role.period}
                     </span>
-                  </li>
-                ))}
-              </ul>
+                    {role.active && (
+                      <span className="inline-flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-wider text-purple-300 bg-purple-500/10 border border-purple-500/25 px-2.5 py-0.5 rounded-full">
+                        <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
+                        Active
+                      </span>
+                    )}
+                  </div>
+                </div>
 
-              {/* Footer CTA */}
-              <div className="flex items-center justify-between pt-2.5 border-t border-[#1e1e1e] mt-auto">
-                <span className="font-sans text-[9px] text-zinc-500 group-hover:text-white transition-colors flex items-center gap-1">
-                  <FileText className="w-3 h-3" />
-                  {role.type === "university" || role.type === "secondary"
-                    ? "View Academic Results"
-                    : "View Experience Details"}
-                </span>
-                <span className="font-sans text-[9px] text-zinc-600 group-hover:text-zinc-300 transition-colors">
-                  Open &rarr;
-                </span>
+                {/* Bullet points */}
+                <ul className="flex flex-col gap-2 sm:pl-[58px]">
+                  {role.bullets.slice(0, 2).map((bullet, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <CheckSquare className="w-3.5 h-3.5 text-zinc-600 mt-0.5 shrink-0" />
+                      <span className="font-sans text-sm text-zinc-400 leading-relaxed">
+                        {bullet}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Footer CTA */}
+                <div className="flex items-center justify-between pt-3.5 border-t border-[#1e1e1e] sm:ml-[58px]">
+                  <span className="font-sans text-xs text-zinc-400 group-hover:text-white transition-colors flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5" />
+                    {role.type === "university" || role.type === "secondary"
+                      ? "View Academic Results"
+                      : "View Experience Details"}
+                  </span>
+                  <span className="font-sans text-xs text-zinc-500 group-hover:text-zinc-200 transition-colors">
+                    Open &rarr;
+                  </span>
+                </div>
               </div>
             </div>
           ))}
