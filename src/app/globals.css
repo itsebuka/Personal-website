@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: "Corbel", var(--font-corbel-fallback), system-ui, sans-serif;
+  --font-serif: "Corbel", var(--font-corbel-fallback), system-ui, sans-serif;
 }
 
 /* ─── Base Reset ───────────────────────────────────────────── */
