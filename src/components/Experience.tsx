@@ -21,6 +21,7 @@ import {
   Play,
   Video,
   ChevronDown,
+  Mail,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -634,14 +635,21 @@ export default function Experience() {
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                       <a
                         href="/files/transcripts/official_transcript.pdf"
                         download
-                        className="flex-1 sm:flex-none bg-white text-black font-sans font-semibold text-xs py-2 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors shadow"
+                        className="bg-white text-black font-sans font-semibold text-xs py-2 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors shadow"
                       >
                         <Download className="w-4 h-4" />
-                        Download Full Transcript (PDF)
+                        Download Redacted Transcript (PDF)
+                      </a>
+                      <a
+                        href="mailto:eleogujoseph007@gmail.com?subject=Request%20for%20Verified%20Academic%20Transcript&body=Hello%20Ebuka%2C%0A%0AI%20would%20like%20to%20request%20an%20unredacted%20%2F%20verified%20copy%20of%20your%20Pan-Atlantic%20University%20academic%20transcript."
+                        className="bg-[#222222] text-white border border-[#333333] font-sans font-semibold text-xs py-2 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-[#2c2c2c] transition-colors"
+                      >
+                        <Mail className="w-4 h-4" />
+                        Request Verified Copy via Email
                       </a>
                     </div>
                   </div>
@@ -776,9 +784,18 @@ export default function Experience() {
                             {selectedSecDoc.subtitle}
                           </p>
                         </div>
-                        <span className="font-sans text-xs font-semibold px-3 py-1 bg-white/10 text-white rounded-full border border-white/20">
-                          {selectedSecDoc.badgeText}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-sans text-xs font-semibold px-3 py-1 bg-white/10 text-white rounded-full border border-white/20">
+                            {selectedSecDoc.badgeText}
+                          </span>
+                          <a
+                            href={`mailto:eleogujoseph007@gmail.com?subject=${encodeURIComponent(`Request for Verified Copy: ${selectedSecDoc.title}`)}&body=${encodeURIComponent(`Hello Ebuka,\n\nI would like to request an unredacted / verified copy of your ${selectedSecDoc.title}.`)}`}
+                            className="bg-[#222222] text-white border border-[#333333] font-sans font-semibold text-xs py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5 hover:bg-[#2c2c2c] transition-colors"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                            Request Verified Copy via Email
+                          </a>
+                        </div>
                       </div>
 
                       {/* Subject Scores / Breakdown Stats */}
