@@ -16,6 +16,7 @@ interface Certificate {
   year: string;
   status: "completed" | "in-progress" | "coming-soon";
   files: CertificateFile[];
+  verifyUrl?: string;
   description: string;
   brand: "pau" | "autodesk" | "nvidia" | "udemy";
 }
@@ -114,12 +115,18 @@ const certificates: Certificate[] = [
     id: "CERT-UDEMY-PCB",
     title: "Crash Course Electronics and PCB Design",
     issuer: "Udemy · Andre LaMothe",
-    year: "2026",
-    status: "in-progress",
-    files: [],
+    year: "Dec 2026",
+    status: "completed",
+    files: [
+      {
+        year: "Dec 2026 Certificate (112 hrs)",
+        filename: "Udemy Crash Course Electronics and PCB Design.pdf",
+      },
+    ],
+    verifyUrl: "https://ude.my/UC-38a32f87-229a-4eed-bada-8e920ca14c94",
     brand: "udemy",
     description:
-      "Comprehensive engineering coursework covering analog and digital electronics, schematic capture, component specification, and multilayer PCB layout.",
+      "Completed 112-hour comprehensive engineering coursework covering analog and digital electronics, schematic capture, component specification, and multilayer PCB layout (Certificate ID: UC-38a32f87-229a-4eed-bada-8e920ca14c94).",
   },
   {
     id: "CERT-UDEMY-MCU",
@@ -359,6 +366,17 @@ export default function Certifications() {
                       </div>
                     </div>
                   ))
+                )}
+                {selectedCert.verifyUrl && (
+                  <a
+                    href={selectedCert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-[#181818] border border-[#2a2a2a] hover:border-[#444444] font-sans text-xs font-medium text-zinc-200 hover:text-white transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Verify Credential on Udemy
+                  </a>
                 )}
               </div>
             </motion.div>
