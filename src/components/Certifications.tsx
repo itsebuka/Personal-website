@@ -271,40 +271,40 @@ export default function Certifications() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#111111] border border-[#333333] rounded-xl w-full max-w-lg p-5 sm:p-6 relative flex flex-col gap-4 shadow-2xl"
+              className="bg-[#111111] border border-[#333333] rounded-xl w-full max-w-lg md:max-w-3xl lg:max-w-4xl p-6 sm:p-8 lg:p-10 relative flex flex-col gap-6 shadow-2xl max-h-[90vh] overflow-y-auto scroll-area"
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedCert(null)}
-                className="absolute top-4 right-4 text-zinc-500 hover:text-white p-1 rounded-lg transition-colors"
+                className="absolute top-5 right-5 text-zinc-500 hover:text-white p-1.5 rounded-lg transition-colors bg-[#1a1a1a] border border-[#2a2a2a]"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Header */}
-              <div className="flex items-start gap-4 pr-8 border-b border-[#222222] pb-4">
-                <div className="p-3 border border-[#2a2a2a] rounded-lg bg-[#1a1a1a] shrink-0">
+              <div className="flex items-start gap-4 pr-10 border-b border-[#222222] pb-5">
+                <div className="p-3.5 border border-[#2a2a2a] rounded-xl bg-[#1a1a1a] shrink-0">
                   {renderLogo(selectedCert.brand)}
                 </div>
                 <div className="min-w-0">
-                  <span className="font-sans text-[10px] text-zinc-500 uppercase tracking-widest block mb-0.5">
+                  <span className="font-sans text-xs text-zinc-500 uppercase tracking-widest block mb-1">
                     {selectedCert.id}
                   </span>
-                  <h3 className="font-sans text-base font-bold text-white leading-snug">
+                  <h3 className="font-sans text-lg sm:text-2xl font-bold text-white leading-snug">
                     {selectedCert.title}
                   </h3>
-                  <p className="font-sans text-xs text-zinc-400 mt-0.5">
+                  <p className="font-sans text-xs sm:text-sm text-zinc-400 mt-1">
                     {selectedCert.issuer} · {selectedCert.year}
                   </p>
                 </div>
               </div>
 
               {/* Description */}
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <h4 className="font-sans text-xs uppercase tracking-wider text-zinc-500">
                   Qualification Overview
                 </h4>
-                <p className="font-sans text-xs text-zinc-300 leading-relaxed">
+                <p className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed">
                   {selectedCert.description}
                 </p>
               </div>

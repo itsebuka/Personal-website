@@ -560,12 +560,12 @@ export default function Experience() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className={`bg-[#111111] border border-[#333333] rounded-xl w-full p-5 sm:p-6 relative flex flex-col gap-6 shadow-2xl my-auto ${
+              className={`bg-[#111111] border border-[#333333] rounded-xl w-full p-6 sm:p-8 lg:p-10 relative flex flex-col gap-6 sm:gap-7 shadow-2xl my-auto max-h-[90vh] overflow-y-auto scroll-area ${
                 selectedRole.type === "university" || selectedRole.type === "secondary"
-                  ? "max-w-5xl lg:max-w-6xl"
+                  ? "max-w-5xl lg:max-w-7xl"
                   : selectedRole.id === "role-ikeja"
-                  ? "max-w-5xl lg:max-w-6xl"
-                  : "max-w-xl"
+                  ? "max-w-5xl lg:max-w-7xl"
+                  : "max-w-xl md:max-w-3xl lg:max-w-4xl"
               }`}
             >
               {/* Close button */}
