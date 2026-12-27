@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, ExternalLink, X, FileText, Layers, Clock, Sparkles, Award } from "lucide-react";
+import { Download, ExternalLink, X, FileText, Layers, Clock, Sparkles, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface CertificateFile {
@@ -18,6 +18,9 @@ interface Certificate {
   files: CertificateFile[];
   verifyUrl?: string;
   description: string;
+  extendedOverview: string[];
+  highlights: string[];
+  skills: string[];
   brand: "pau" | "autodesk" | "nvidia" | "udemy";
 }
 
@@ -77,6 +80,23 @@ const certificates: Certificate[] = [
     brand: "pau",
     description:
       "Successfully completed the Industry Readiness Program across three consecutive years (2023, 2024, and 2025). A structured professional development programme equipping students with workplace-ready competencies, technical excellence, and industry leadership skills.",
+    extendedOverview: [
+      "The Pan-Atlantic University / Bridgia Industry Readiness Program is a multi-year professional acceleration track designed to bridge the gap between university engineering theory and real-world industry execution.",
+      "Completing all three consecutive cohorts (2023–2025) trained me to operate effectively in structured engineering environments, communicate technical decisions clearly to stakeholders, and execute projects with professional discipline.",
+    ],
+    highlights: [
+      "Three consecutive annual completions from 100L through 300L (2023, 2024, and 2025)",
+      "Structured training in engineering professionalism, teamwork, and workplace communication",
+      "Problem-solving workshops focused on real-world Nigerian and global industry standards",
+    ],
+    skills: [
+      "Technical Communication",
+      "Engineering Leadership",
+      "Cross-Functional Teamwork",
+      "Workplace Readiness",
+      "Professional Ethics",
+      "Project Execution",
+    ],
   },
   {
     id: "CERT-FUSION-2024",
@@ -88,6 +108,23 @@ const certificates: Certificate[] = [
     brand: "autodesk",
     description:
       "Certified in Autodesk Fusion 360, covering 3D mechanical design, CAD modelling, enclosure tolerancing, and product simulation workflows.",
+    extendedOverview: [
+      "This Autodesk certification validates practical proficiency in parametric 3D mechanical design and manufacturing-ready CAD modeling using Fusion 360.",
+      "I apply these workflows directly to design custom hardware enclosures, mounting brackets, and multi-part mechanical assemblies with realistic clearances, tolerances, and STL/STEP export pipelines for 3D printing and fabrication.",
+    ],
+    highlights: [
+      "Parametric sketching, solid/surface modeling, and multi-body mechanical assemblies",
+      "Enclosure design with real-world PCB fitment clearances and manufacturing tolerances",
+      "Preparing fabrication exports (.stl, .step, .f3d) for rapid prototyping and 3D printing",
+    ],
+    skills: [
+      "Autodesk Fusion 360",
+      "Parametric 3D CAD",
+      "Enclosure Design",
+      "Geometric Tolerancing",
+      "Mechanical Assemblies",
+      "STL / STEP Export",
+    ],
   },
   {
     id: "CERT-NVIDIA-RAG",
@@ -99,6 +136,23 @@ const certificates: Certificate[] = [
     brand: "nvidia",
     description:
       "Certified by NVIDIA in Retrieval-Augmented Generation (RAG), covering embedding pipelines, vector databases, and production-grade LLM integration.",
+    extendedOverview: [
+      "NVIDIA's Retrieval-Augmented Generation (RAG) certification focuses on building accurate, grounded AI systems that retrieve verified domain documents instead of hallucinating answers.",
+      "These exact architectural patterns power Apollo, my offline-first clinical AI decision support assistant—combining document chunking, dense embeddings, semantic retrieval, and citation tracking under strict memory constraints.",
+    ],
+    highlights: [
+      "Document ingestion, chunking strategies, and dense vector embedding pipelines",
+      "Semantic retrieval, vector indexing, and relevance re-ranking for higher answer precision",
+      "Connecting external knowledge bases to LLMs with grounded source attribution",
+    ],
+    skills: [
+      "Retrieval-Augmented Generation",
+      "Vector Databases",
+      "Semantic Search",
+      "Embedding Pipelines",
+      "LLM Orchestration",
+      "Citation Grounding",
+    ],
   },
   {
     id: "CERT-NVIDIA-DL",
@@ -110,6 +164,23 @@ const certificates: Certificate[] = [
     brand: "nvidia",
     description:
       "Certified by NVIDIA in Fundamentals of Deep Learning (Certification ID: fGlm5MqzSgmxBBPSECveLw). Covered neural network architecture design, Computer Vision, Natural Language Processing, and GPU model optimization.",
+    extendedOverview: [
+      "Issued by the NVIDIA Deep Learning Institute, this credential covers the end-to-end mechanics of designing, training, evaluating, and optimizing deep neural networks on GPU hardware.",
+      "It strengthened my mathematical and practical foundation across convolutional architectures for vision, sequence/transformer models for language, and transfer learning techniques for real-world datasets.",
+    ],
+    highlights: [
+      "Training neural networks from scratch, backpropagation, regularization, and tuning",
+      "Convolutional Neural Networks (CNNs) and data augmentation for Computer Vision",
+      "Transfer learning with pre-trained models and GPU-accelerated training workflows",
+    ],
+    skills: [
+      "Deep Learning",
+      "Neural Networks",
+      "Computer Vision (CNNs)",
+      "Natural Language Processing",
+      "Transfer Learning",
+      "GPU Optimization",
+    ],
   },
   {
     id: "CERT-UDEMY-PCB",
@@ -127,6 +198,23 @@ const certificates: Certificate[] = [
     brand: "udemy",
     description:
       "Completed 112-hour comprehensive engineering coursework covering analog and digital electronics, schematic capture, component specification, and multilayer PCB layout (Certificate ID: UC-38a32f87-229a-4eed-bada-8e920ca14c94).",
+    extendedOverview: [
+      "An intensive 112-hour practical electronics and hardware engineering course taught by Andre LaMothe, walking from fundamental physics and circuit theory all the way to designing, fabricating, and bringing up real printed circuit boards.",
+      "It directly reinforced my KiCad PCB Design Core builds—covering power supply regulation, passive/active component selection, schematic capture, differential/ground-plane routing rules, and DFM/Gerber handoff.",
+    ],
+    highlights: [
+      "112 hours of hands-on analog, digital, transistor, op-amp, and power electronics design",
+      "End-to-end schematic capture, custom footprint creation, and multilayer PCB layout",
+      "Design Rule Checks (DRC), BOM optimization, Gerber generation, and board bring-up",
+    ],
+    skills: [
+      "Analog & Digital Electronics",
+      "PCB Layout & Routing",
+      "Schematic Capture",
+      "Power Supply Design",
+      "Component Specification",
+      "Gerber / DFM Handoff",
+    ],
   },
   {
     id: "CERT-UDEMY-MCU",
@@ -138,6 +226,23 @@ const certificates: Certificate[] = [
     brand: "udemy",
     description:
       "In-depth bare-metal firmware development for ARM Cortex-M microcontrollers. Writing peripheral drivers (GPIO, I2C, SPI, USART, NVIC, Timers) from scratch in C.",
+    extendedOverview: [
+      "A deep-dive bare-metal embedded systems course focused on ARM Cortex-M (STM32) microcontroller architecture, memory maps, bus matrices, and register-level peripheral programming without relying on high-level HAL abstractions.",
+      "Currently completing driver implementations from scratch in Embedded C—configuring clocks, interrupts, and serial communication protocols directly via microcontroller reference manuals.",
+    ],
+    highlights: [
+      "ARM Cortex-M architecture, vector tables, NVIC interrupt priorities, and clock trees",
+      "Writing register-level C drivers from scratch for GPIO, SPI, I2C, and USART",
+      "Hardware debugging using datasheets, reference manuals, and logic analyzers",
+    ],
+    skills: [
+      "Embedded C",
+      "ARM Cortex-M / STM32",
+      "Bare-Metal Drivers",
+      "GPIO / SPI / I2C / USART",
+      "NVIC & Interrupts",
+      "Register-Level Programming",
+    ],
   },
 ];
 
@@ -271,7 +376,7 @@ export default function Certifications() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#111111] border border-[#333333] rounded-xl w-full max-w-lg md:max-w-3xl lg:max-w-4xl p-6 sm:p-8 lg:p-10 relative flex flex-col gap-6 shadow-2xl max-h-[90vh] overflow-y-auto scroll-area"
+              className="bg-[#111111] border border-[#333333] rounded-xl w-full max-w-lg md:max-w-4xl lg:max-w-5xl p-6 sm:p-8 lg:p-10 relative flex flex-col gap-6 sm:gap-7 shadow-2xl max-h-[90vh] overflow-y-auto scroll-area"
             >
               {/* Close Button */}
               <button
@@ -282,15 +387,15 @@ export default function Certifications() {
               </button>
 
               {/* Header */}
-              <div className="flex items-start gap-4 pr-10 border-b border-[#222222] pb-5">
+              <div className="flex items-start gap-4 pr-12 border-b border-[#222222] pb-5">
                 <div className="p-3.5 border border-[#2a2a2a] rounded-xl bg-[#1a1a1a] shrink-0">
                   {renderLogo(selectedCert.brand)}
                 </div>
                 <div className="min-w-0">
-                  <span className="font-sans text-xs text-zinc-500 uppercase tracking-widest block mb-1">
+                  <span className="font-mono text-xs text-zinc-500 uppercase tracking-widest block mb-1">
                     {selectedCert.id}
                   </span>
-                  <h3 className="font-sans text-lg sm:text-2xl font-bold text-white leading-snug">
+                  <h3 className="font-sans text-xl sm:text-2xl font-bold text-white leading-snug">
                     {selectedCert.title}
                   </h3>
                   <p className="font-sans text-xs sm:text-sm text-zinc-400 mt-1">
@@ -299,14 +404,55 @@ export default function Certifications() {
                 </div>
               </div>
 
-              {/* Description */}
-              <div className="flex flex-col gap-2">
-                <h4 className="font-sans text-xs uppercase tracking-wider text-zinc-500">
+              {/* Extended Write-up */}
+              <div className="flex flex-col gap-3 bg-[#161616] border border-[#262626] rounded-xl p-5 sm:p-6">
+                <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-zinc-400">
                   Qualification Overview
                 </h4>
-                <p className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed">
-                  {selectedCert.description}
-                </p>
+                <div className="flex flex-col gap-3">
+                  {selectedCert.extendedOverview.map((para, idx) => (
+                    <p key={idx} className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed">
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Key Takeaways + Skills Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                {/* Key Highlights */}
+                <div className="flex flex-col gap-3 bg-[#141414] border border-[#222222] rounded-xl p-5">
+                  <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    What This Covers
+                  </h4>
+                  <ul className="flex flex-col gap-2.5">
+                    {selectedCert.highlights.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                        <span className="font-sans text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Skills Gained */}
+                <div className="flex flex-col gap-3 bg-[#141414] border border-[#222222] rounded-xl p-5">
+                  <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    Skills &amp; Competencies Gained
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedCert.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="font-sans text-xs sm:text-sm text-zinc-200 px-3 py-1.5 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               {/* Actions List */}
