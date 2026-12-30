@@ -88,7 +88,12 @@ html.light ::selection {
   color: var(--text-primary);
 }
 
-/* Light Mode Navbar */
+/* Light Mode Navbar & Galaxy Backdrop */
+html.light .galaxy-bg {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
 html.light .nav-header {
   background-color: var(--surface) !important;
   border-color: var(--border-default) !important;

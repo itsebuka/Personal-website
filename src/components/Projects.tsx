@@ -126,6 +126,107 @@ const PROJECT_VISUAL_META: Record<string, { label: string; accent: string; video
   },
 };
 
+function ProjectHeaderArtwork({ id }: { id: string }) {
+  switch (id) {
+    case "pcb-design-core":
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 160"
+          className="absolute inset-0 w-full h-full opacity-35 group-hover:opacity-55 transition-opacity duration-300"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <g stroke="#60a5fa" strokeWidth="1.5" fill="none">
+            <path d="M0 40 H90 L115 65 H185" />
+            <path d="M0 60 H70 L95 85 H165 L190 110 H280" />
+            <path d="M400 35 H310 L285 60 H220" />
+            <path d="M400 95 H330 L300 125 H215" />
+            <circle cx="185" cy="65" r="4" fill="#0d0d0d" />
+            <circle cx="220" cy="60" r="4" fill="#0d0d0d" />
+            <circle cx="280" cy="110" r="4" fill="#0d0d0d" />
+            <rect x="165" y="48" width="70" height="52" rx="4" strokeOpacity="0.6" />
+          </g>
+        </svg>
+      );
+    case "hardware-archive":
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 160"
+          className="absolute inset-0 w-full h-full opacity-30 group-hover:opacity-50 transition-opacity duration-300"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <g stroke="#fb923c" strokeWidth="1.2" fill="none">
+            <polygon points="200,24 252,54 252,108 200,138 148,108 148,54" strokeOpacity="0.65" />
+            <polyline points="148,54 200,84 252,54" strokeOpacity="0.65" />
+            <line x1="200" y1="84" x2="200" y2="138" strokeOpacity="0.65" />
+            <line x1="60" y1="80" x2="130" y2="80" strokeDasharray="4 4" strokeOpacity="0.4" />
+            <line x1="270" y1="80" x2="340" y2="80" strokeDasharray="4 4" strokeOpacity="0.4" />
+          </g>
+        </svg>
+      );
+    case "voltage-stability-model":
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 160"
+          className="absolute inset-0 w-full h-full opacity-35 group-hover:opacity-55 transition-opacity duration-300"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <g fill="none">
+            <line x1="0" y1="115" x2="400" y2="115" stroke="#34d399" strokeDasharray="4 4" strokeOpacity="0.4" />
+            <path
+              d="M0 110 C60 105, 95 60, 145 72 C195 84, 230 35, 285 52 C335 67, 365 42, 400 48"
+              stroke="#34d399"
+              strokeWidth="2"
+            />
+            <circle cx="145" cy="72" r="3.5" fill="#34d399" />
+            <circle cx="285" cy="52" r="3.5" fill="#34d399" />
+          </g>
+        </svg>
+      );
+    case "apollo-clinical-ai":
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 160"
+          className="absolute inset-0 w-full h-full opacity-35 group-hover:opacity-55 transition-opacity duration-300"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <g stroke="#c084fc" strokeWidth="1.2" fill="none">
+            <line x1="90" y1="50" x2="175" y2="80" strokeOpacity="0.5" />
+            <line x1="90" y1="110" x2="175" y2="80" strokeOpacity="0.5" />
+            <line x1="225" y1="80" x2="310" y2="45" strokeOpacity="0.5" />
+            <line x1="225" y1="80" x2="310" y2="115" strokeOpacity="0.5" />
+            <circle cx="90" cy="50" r="6" fill="#0d0d0d" />
+            <circle cx="90" cy="110" r="6" fill="#0d0d0d" />
+            <circle cx="310" cy="45" r="6" fill="#0d0d0d" />
+            <circle cx="310" cy="115" r="6" fill="#0d0d0d" />
+          </g>
+        </svg>
+      );
+    case "poseidon-ikeja-grid-map":
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 160"
+          className="absolute inset-0 w-full h-full opacity-35 group-hover:opacity-55 transition-opacity duration-300"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <g stroke="#22d3ee" strokeWidth="1.4" fill="none">
+            <polyline points="20,120 95,88 165,105 235,55 315,72 385,35" />
+            <polyline points="75,30 135,62 165,105 245,128 340,108" strokeOpacity="0.55" />
+            <circle cx="95" cy="88" r="3.5" fill="#22d3ee" />
+            <circle cx="235" cy="55" r="3.5" fill="#22d3ee" />
+            <circle cx="315" cy="72" r="3.5" fill="#22d3ee" />
+          </g>
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<StaticProject | null>(null);
 
@@ -191,6 +292,7 @@ export default function Projects() {
                           backgroundSize: "16px 16px",
                         }}
                       />
+                      <ProjectHeaderArtwork id={project.id} />
                       <div className="relative w-14 h-14 rounded-2xl border border-[#2a2a2a] bg-[#161616]/90 flex items-center justify-center group-hover:border-[#444444] transition-colors duration-200">
                         <IconComp className="w-7 h-7 text-zinc-200 group-hover:text-white transition-colors duration-200" />
                       </div>

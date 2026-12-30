@@ -3,6 +3,7 @@ import { Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import FilmGrain from "@/components/FilmGrain";
+import GalaxyBackground from "@/components/GalaxyBackground";
 import { ThemeProvider } from "@/context/ThemeContext";
 
 const corbelFallback = Source_Sans_3({
@@ -60,8 +61,9 @@ export default function RootLayout({
     <html lang="en" className={`${corbelFallback.variable} h-full`}>
       <body className="font-sans h-full overflow-hidden antialiased">
         <ThemeProvider>
+          <GalaxyBackground />
           <FilmGrain />
-          <div className="flex flex-col h-full">
+          <div className="relative z-10 flex flex-col h-full">
             <Navbar />
             <main className="flex-1 min-h-0 overflow-y-auto scroll-area">
               {children}

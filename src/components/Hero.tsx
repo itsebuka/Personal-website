@@ -172,8 +172,8 @@ export default function Home() {
           </MagneticButton>
           <MagneticButton>
             <a
-              href="/Ebuka_Eleogu_Resume.docx"
-              download
+              href="/Ebuka_Eleogu_Resume.pdf"
+              download="Ebuka_Eleogu_Resume.pdf"
               className="bg-transparent text-white border border-[#333] font-sans font-semibold text-sm sm:text-base px-7 sm:px-9 py-3.5 rounded hover:bg-[#111] hover:border-[#555] transition-colors duration-150 flex items-center justify-center gap-2 w-full sm:w-auto"
             >
               <FileText className="w-4 h-4" />
