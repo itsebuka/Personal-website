@@ -74,12 +74,12 @@ export default function AcademicAnalytics() {
   }, [allCourses]);
 
   // SVG Trajectory Chart geometry
-  const chartW = 720;
-  const chartH = 290;
-  const padL = 46;
-  const padR = 28;
-  const padT = 24;
-  const padB = 40;
+  const chartW = 860;
+  const chartH = 380;
+  const padL = 48;
+  const padR = 36;
+  const padT = 32;
+  const padB = 44;
   const plotW = chartW - padL - padR;
   const plotH = chartH - padT - padB;
   const minY = 1.5;
@@ -97,10 +97,10 @@ export default function AcademicAnalytics() {
   )},${padT + plotH}`;
 
   // SVG Hexagonal Radar geometry
-  const radarSize = 360;
+  const radarSize = 440;
   const cx = radarSize / 2;
   const cy = radarSize / 2;
-  const radius = 112;
+  const radius = 140;
   const orderedRadarDomains = useMemo(
     () =>
       [
@@ -126,8 +126,8 @@ export default function AcademicAnalytics() {
     return {
       x: cx + r * Math.cos(angle),
       y: cy + r * Math.sin(angle),
-      lx: cx + (radius + 32) * Math.cos(angle),
-      ly: cy + (radius + 24) * Math.sin(angle),
+      lx: cx + (radius + 38) * Math.cos(angle),
+      ly: cy + (radius + 28) * Math.sin(angle),
     };
   };
 
@@ -141,8 +141,8 @@ export default function AcademicAnalytics() {
     .join(" ");
 
   return (
-    <section className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] px-6 py-10 sm:py-14 scroll-area">
-      <div className="w-full max-w-7xl mx-auto flex flex-col gap-8">
+    <section className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] px-6 sm:px-10 lg:px-12 py-10 sm:py-14 scroll-area">
+      <div className="w-full max-w-[1600px] mx-auto flex flex-col gap-8">
         {/* Top Breadcrumb + Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#1f1f1f] pb-6">
           <div>
@@ -278,10 +278,10 @@ export default function AcademicAnalytics() {
               </div>
             </div>
 
-            <div className="w-full overflow-x-auto">
+            <div className="w-full">
               <svg
                 viewBox={`0 0 ${chartW} ${chartH}`}
-                className="w-full h-auto min-w-[520px]"
+                className="w-full h-auto"
                 role="img"
                 aria-label="Semester GPA and Cumulative CGPA Chart"
               >
@@ -324,11 +324,11 @@ export default function AcademicAnalytics() {
 
                 {/* 2:1 Target Label */}
                 <text
-                  x={chartW - padR}
-                  y={yFor(3.5) - 6}
-                  textAnchor="end"
+                  x={padL + 8}
+                  y={yFor(3.5) - 7}
+                  textAnchor="start"
                   fill="#6ee7b7"
-                  fontSize="10"
+                  fontSize="10.5"
                   fontFamily="monospace"
                 >
                   2:1 THRESHOLD (3.50)
@@ -448,7 +448,7 @@ export default function AcademicAnalytics() {
             <div className="flex-1 flex items-center justify-center">
               <svg
                 viewBox={`0 0 ${radarSize} ${radarSize}`}
-                className="w-full max-w-[330px] h-auto"
+                className="w-full max-w-[440px] h-auto"
                 role="img"
                 aria-label="Engineering Competency Radar Chart"
               >

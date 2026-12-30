@@ -23,7 +23,7 @@ export default function Navbar() {
 
   return (
     <header className="h-16 md:h-20 shrink-0 bg-[#0a0a0a] border-b border-[#1a1a1a] flex items-center relative z-50 nav-header">
-      <div className="w-full max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-12 flex items-center justify-between">
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 md:gap-3 group" id="nav-logo">

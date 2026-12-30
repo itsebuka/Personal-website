@@ -87,9 +87,9 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col items-center justify-start sm:justify-center px-6 py-10 sm:py-14 scroll-area"
+      className="min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col items-center justify-start sm:justify-center px-6 sm:px-10 lg:px-12 py-10 sm:py-14 scroll-area"
     >
-      <div className="w-full max-w-7xl mx-auto">
+      <div className="w-full max-w-[1600px] mx-auto">
         {/* Section Heading & Introductory Essay */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
