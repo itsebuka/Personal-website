@@ -7,13 +7,14 @@ import { Layers, Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const navItems = [
-  { name: "Home",         href: "/" },
-  { name: "About",        href: "/about" },
-  { name: "Skills",       href: "/skills" },
-  { name: "Experience",   href: "/experience" },
-  { name: "Projects",     href: "/projects" },
-  { name: "Achievements", href: "/achievements" },
+  { name: "Home",           href: "/" },
+  { name: "About",          href: "/about" },
+  { name: "Skills",         href: "/skills" },
+  { name: "Experience",     href: "/experience" },
+  { name: "Projects",       href: "/projects" },
+  { name: "Achievements",   href: "/achievements" },
   { name: "Certifications", href: "/certifications" },
+  { name: "Academics",      href: "/academics" },
 ];
 
 export default function Navbar() {
@@ -41,7 +42,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative px-3 py-1.5 md:px-4 md:py-2 text-sm md:text-base font-medium tracking-wide uppercase transition-colors duration-200 rounded nav-link ${
+                  className={`relative px-2.5 py-1.5 lg:px-3.5 lg:py-2 text-xs lg:text-sm font-medium tracking-wide uppercase whitespace-nowrap transition-colors duration-200 rounded nav-link ${
                     isActive ? "text-white active-link" : "text-zinc-500 hover:text-zinc-200"
                   }`}
                 >
