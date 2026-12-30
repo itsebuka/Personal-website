@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   CheckSquare,
   X,
@@ -110,9 +111,9 @@ const academicReports: AcademicReport[] = [
     level: "300 Level",
     semester: "2nd Semester",
     session: "2025/2026",
-    gpa: "3.90",
-    cgpa: "3.31",
-    units: "21",
+    gpa: "4.08",
+    cgpa: "3.37",
+    units: "25",
     imageSrc: "/images/results/300L_Sem2.png",
   },
 ];
@@ -535,16 +536,27 @@ export default function Experience() {
                 </ul>
 
                 {/* Footer CTA */}
-                <div className="flex items-center justify-between pt-3.5 border-t border-[#1e1e1e] sm:ml-[58px]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3.5 border-t border-[#1e1e1e] sm:ml-[58px]">
                   <span className="font-sans text-xs text-zinc-400 group-hover:text-white transition-colors flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5" />
                     {role.type === "university" || role.type === "secondary"
                       ? "View Academic Results"
                       : "View Experience Details"}
                   </span>
-                  <span className="font-sans text-xs text-zinc-500 group-hover:text-zinc-200 transition-colors">
-                    Open &rarr;
-                  </span>
+                  <div className="flex items-center gap-3">
+                    {role.type === "university" && (
+                      <Link
+                        href="/academics"
+                        onClick={(e) => e.stopPropagation()}
+                        className="font-mono text-[11px] text-purple-300 hover:text-white bg-purple-500/10 border border-purple-500/25 px-2.5 py-0.5 rounded-md transition-colors"
+                      >
+                        Analytics &amp; Graphs &rarr;
+                      </Link>
+                    )}
+                    <span className="font-sans text-xs text-zinc-500 group-hover:text-zinc-200 transition-colors">
+                      Open &rarr;
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -636,6 +648,12 @@ export default function Experience() {
                       </div>
                     </div>
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+                      <Link
+                        href="/academics"
+                        className="bg-purple-500/15 text-purple-200 border border-purple-500/30 font-sans font-semibold text-xs py-2 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-purple-500/25 transition-colors"
+                      >
+                        Performance Graphs &amp; Analytics &rarr;
+                      </Link>
                       <a
                         href="/files/transcripts/official_transcript.pdf"
                         download
