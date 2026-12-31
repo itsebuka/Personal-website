@@ -14,6 +14,26 @@ interface Star {
   color: string;
 }
 
+interface Comet {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  maxLife: number;
+}
+
+interface Asteroid {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  rotation: number;
+  spin: number;
+  shape: number[];
+}
+
 const STAR_COLORS = [
   "255, 255, 255",
   "226, 232, 240",
@@ -30,10 +50,6 @@ export default function GalaxyBackground() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -72,14 +88,27 @@ export default function GalaxyBackground() {
         phase: Math.random() * Math.PI * 2,
         speed: 0.4 + Math.random() * 1.1,
         // Pixels per second, scaled by the elapsed frame time below.
-        driftX: (layer + 1) * 8,
-        driftY: -(layer + 1) * 4.5,
+        driftX: (layer + 1) * 22,
+        driftY: -(layer + 1) * 12,
         color: STAR_COLORS[i % STAR_COLORS.length],
       };
     });
 
     let rafId = 0;
     let previousTime = 0;
+    let comet: Comet | null = null;
+    let cometCooldown = 1.8;
+    const asteroids: Asteroid[] = Array.from({ length: 3 }, (_, i) => ({
+      x: width * (0.2 + i * 0.32),
+      y: height * (0.24 + (i % 2) * 0.48),
+      vx: (i % 2 ? -1 : 1) * (10 + i * 3),
+      vy: i % 2 ? 5 : -4,
+      radius: 5 + i * 1.5,
+      rotation: Math.random() * Math.PI * 2,
+      spin: (i % 2 ? -1 : 1) * 0.16,
+      shape: Array.from({ length: 9 }, () => 0.72 + Math.random() * 0.45),
+    }));
+
     const render = (time: number) => {
       ctx.clearRect(0, 0, width, height);
       const t = time * 0.001;
@@ -87,15 +116,11 @@ export default function GalaxyBackground() {
       previousTime = time;
 
       for (const s of stars) {
-        if (!prefersReducedMotion) {
-          s.x += s.driftX * delta;
-          s.y += s.driftY * delta;
-          if (s.x > width + 4) s.x = -4;
-          if (s.y < -4) s.y = height + 4;
-        }
-        const twinkle = prefersReducedMotion
-          ? 1
-          : 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
+        s.x += s.driftX * delta;
+        s.y += s.driftY * delta;
+        if (s.x > width + 4) s.x = -4;
+        if (s.y < -4) s.y = height + 4;
+        const twinkle = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
         const a = Math.max(0.08, Math.min(0.95, s.alpha * twinkle));
 
         ctx.beginPath();
@@ -111,16 +136,83 @@ export default function GalaxyBackground() {
         }
       }
 
-      if (!prefersReducedMotion) {
-        rafId = requestAnimationFrame(render);
+      cometCooldown -= delta;
+      if (!comet && cometCooldown <= 0) {
+        const fromLeft = Math.random() > 0.5;
+        const speed = 520 + Math.random() * 260;
+        comet = {
+          x: fromLeft ? -40 : width + 40,
+          y: Math.random() * height * 0.72 + 30,
+          vx: (fromLeft ? 1 : -1) * speed,
+          vy: 150 + Math.random() * 120,
+          life: 0,
+          maxLife: 1.1 + Math.random() * 0.8,
+        };
       }
+
+      if (comet) {
+        comet.life += delta;
+        comet.x += comet.vx * delta;
+        comet.y += comet.vy * delta;
+        const fade = Math.min(1, (comet.maxLife - comet.life) * 2.5);
+        const tailX = comet.x - comet.vx * 0.22;
+        const tailY = comet.y - comet.vy * 0.22;
+        const trail = ctx.createLinearGradient(comet.x, comet.y, tailX, tailY);
+        trail.addColorStop(0, `rgba(255,255,255,${fade})`);
+        trail.addColorStop(0.25, `rgba(165,243,252,${fade * 0.7})`);
+        trail.addColorStop(1, "rgba(165,243,252,0)");
+        ctx.beginPath();
+        ctx.moveTo(comet.x, comet.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.strokeStyle = trail;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(comet.x, comet.y, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${fade})`;
+        ctx.shadowColor = "rgba(165,243,252,0.95)";
+        ctx.shadowBlur = 16;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        if (comet.life >= comet.maxLife) {
+          comet = null;
+          cometCooldown = 2.2 + Math.random() * 3;
+        }
+      }
+
+      for (const rock of asteroids) {
+        rock.x += rock.vx * delta;
+        rock.y += rock.vy * delta;
+        rock.rotation += rock.spin * delta;
+        if (rock.x < -30) rock.x = width + 30;
+        if (rock.x > width + 30) rock.x = -30;
+        if (rock.y < -30) rock.y = height + 30;
+        if (rock.y > height + 30) rock.y = -30;
+
+        ctx.save();
+        ctx.translate(rock.x, rock.y);
+        ctx.rotate(rock.rotation);
+        ctx.beginPath();
+        rock.shape.forEach((scale, index) => {
+          const angle = (index / rock.shape.length) * Math.PI * 2;
+          const x = Math.cos(angle) * rock.radius * scale;
+          const y = Math.sin(angle) * rock.radius * scale;
+          if (index === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = "rgba(158, 170, 190, 0.58)";
+        ctx.strokeStyle = "rgba(220, 230, 245, 0.8)";
+        ctx.lineWidth = 1.2;
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      rafId = requestAnimationFrame(render);
     };
 
-    if (prefersReducedMotion) {
-      render(0);
-    } else {
-      rafId = requestAnimationFrame(render);
-    }
+    rafId = requestAnimationFrame(render);
 
     window.addEventListener("resize", resize);
     return () => {
