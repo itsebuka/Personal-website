@@ -70,7 +70,7 @@ const certificates: Certificate[] = [
     id: "CERT-IRP-2023-2025",
     title: "Industry Readiness Program (3-Year Consecutive Graduate)",
     issuer: "Pan-Atlantic University / Bridgia",
-    year: "2023 – 2025",
+    year: "2023 to 2025",
     status: "completed",
     files: [
       { year: "2023 Certificate", filename: "2023 IRP Certificate.pdf" },
@@ -82,7 +82,7 @@ const certificates: Certificate[] = [
       "Successfully completed the Industry Readiness Program across three consecutive years (2023, 2024, and 2025). A structured professional development programme equipping students with workplace-ready competencies, technical excellence, and industry leadership skills.",
     extendedOverview: [
       "The Pan-Atlantic University / Bridgia Industry Readiness Program is a multi-year professional acceleration track designed to bridge the gap between university engineering theory and real-world industry execution.",
-      "Completing all three consecutive cohorts (2023–2025) trained me to operate effectively in structured engineering environments, communicate technical decisions clearly to stakeholders, and execute projects with professional discipline.",
+      "Completing all three consecutive cohorts (2023 to 2025) trained me to operate effectively in structured engineering environments, communicate technical decisions clearly to stakeholders, and execute projects with professional discipline.",
     ],
     highlights: [
       "Three consecutive annual completions from 100L through 300L (2023, 2024, and 2025)",
@@ -138,7 +138,7 @@ const certificates: Certificate[] = [
       "Certified by NVIDIA in Retrieval-Augmented Generation (RAG), covering embedding pipelines, vector databases, and production-grade LLM integration.",
     extendedOverview: [
       "NVIDIA's Retrieval-Augmented Generation (RAG) certification focuses on building accurate, grounded AI systems that retrieve verified domain documents instead of hallucinating answers.",
-      "These exact architectural patterns power Apollo, my offline-first clinical AI decision support assistant—combining document chunking, dense embeddings, semantic retrieval, and citation tracking under strict memory constraints.",
+      "These exact architectural patterns power Apollo, my clinical AI decision support assistant, combining document chunking, dense embeddings, semantic retrieval, and citation tracking under strict memory constraints.",
     ],
     highlights: [
       "Document ingestion, chunking strategies, and dense vector embedding pipelines",
@@ -200,7 +200,7 @@ const certificates: Certificate[] = [
       "Completed 112-hour comprehensive engineering coursework covering analog and digital electronics, schematic capture, component specification, and multilayer PCB layout (Certificate ID: UC-38a32f87-229a-4eed-bada-8e920ca14c94).",
     extendedOverview: [
       "An intensive 112-hour practical electronics and hardware engineering course taught by Andre LaMothe, walking from fundamental physics and circuit theory all the way to designing, fabricating, and bringing up real printed circuit boards.",
-      "It directly reinforced my KiCad PCB Design Core builds—covering power supply regulation, passive/active component selection, schematic capture, differential/ground-plane routing rules, and DFM/Gerber handoff.",
+      "It directly reinforced my KiCad PCB Design Core builds, covering power supply regulation, passive and active component selection, schematic capture, differential and ground plane routing rules, and DFM/Gerber handoff.",
     ],
     highlights: [
       "112 hours of hands-on analog, digital, transistor, op-amp, and power electronics design",
@@ -228,7 +228,7 @@ const certificates: Certificate[] = [
       "In-depth bare-metal firmware development for ARM Cortex-M microcontrollers. Writing peripheral drivers (GPIO, I2C, SPI, USART, NVIC, Timers) from scratch in C.",
     extendedOverview: [
       "A deep-dive bare-metal embedded systems course focused on ARM Cortex-M (STM32) microcontroller architecture, memory maps, bus matrices, and register-level peripheral programming without relying on high-level HAL abstractions.",
-      "Currently completing driver implementations from scratch in Embedded C—configuring clocks, interrupts, and serial communication protocols directly via microcontroller reference manuals.",
+      "Currently completing driver implementations from scratch in Embedded C, configuring clocks, interrupts, and serial communication protocols directly via microcontroller reference manuals.",
     ],
     highlights: [
       "ARM Cortex-M architecture, vector tables, NVIC interrupt priorities, and clock trees",

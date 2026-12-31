@@ -96,7 +96,7 @@ export default function Skills() {
             My Skills
           </h2>
           <p className="font-sans text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
-            As an Electrical &amp; Electronics Engineering undergraduate at Pan-Atlantic University, my academic coursework grounds me in core engineering principles. Beyond the classroom, I build across 3D CAD, embedded firmware, PCB layout, and applied AI software — backed by shipped projects below.
+            As an Electrical &amp; Electronics Engineering undergraduate at Pan-Atlantic University, my academic coursework grounds me in core engineering principles. Beyond the classroom, I build across 3D CAD, embedded firmware, PCB layout, and applied AI software, with shipped projects below.
           </p>
         </div>
 

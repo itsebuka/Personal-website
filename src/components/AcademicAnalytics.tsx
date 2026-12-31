@@ -163,7 +163,7 @@ export default function AcademicAnalytics() {
               Academic Performance &amp; Competency Matrix
             </h1>
             <p className="font-sans text-sm sm:text-base text-zinc-400 mt-2 max-w-3xl">
-              Quantitative breakdown across {ACADEMIC_SEMESTERS.length} verified semesters (100L–300L), {totalCourses} courses, and {totalUnits} credit units at Pan-Atlantic University.
+              Quantitative breakdown across {ACADEMIC_SEMESTERS.length} verified semesters (100L to 300L), {totalCourses} courses, and {totalUnits} credit units at Pan-Atlantic University.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -653,7 +653,7 @@ export default function AcademicAnalytics() {
                 Semester Course Telemetry
               </h2>
               <p className="font-sans text-xs text-zinc-500 mt-0.5">
-                {selectedSem.session} · {selectedSem.level} {selectedSem.semester} — GPA {selectedSem.gpa.toFixed(2)} | CGPA {selectedSem.cgpa.toFixed(2)}
+                {selectedSem.session} · {selectedSem.level} {selectedSem.semester} · GPA {selectedSem.gpa.toFixed(2)} | CGPA {selectedSem.cgpa.toFixed(2)}
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">

@@ -28,7 +28,7 @@ export default function About() {
                 Engineering Dossier
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
-                Building from first principles — from bare-metal schematics to sovereign industrial systems.
+                Building from first principles, from bare metal schematics to sovereign industrial systems.
               </h3>
               <p className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed">
                 I&apos;m Chukwuebuka (Ebuka) Eleogu, an Electrical &amp; Electronics Engineering student at Pan-Atlantic University in Lagos, Nigeria. Quiet by temperament and relentless in execution, I spend my time studying how complex physical, electrical, and geopolitical systems actually work under the hood.
@@ -151,7 +151,7 @@ export default function About() {
               </div>
             </div>
             <p className="font-sans text-sm text-zinc-400 leading-relaxed">
-              Driven to build real domestic hardware capacity—spanning power distribution telemetry, autonomous robotics, and ruggedized electronics designed for local realities.
+              Driven to build real domestic hardware capacity spanning power distribution telemetry, autonomous robotics, and ruggedized electronics designed for local realities.
             </p>
           </div>
 

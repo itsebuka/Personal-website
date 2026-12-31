@@ -71,21 +71,25 @@ export default function GalaxyBackground() {
         alpha: 0.25 + Math.random() * 0.65,
         phase: Math.random() * Math.PI * 2,
         speed: 0.4 + Math.random() * 1.1,
-        driftX: (layer + 1) * 0.018,
-        driftY: -(layer + 1) * 0.009,
+        // Pixels per second, scaled by the elapsed frame time below.
+        driftX: (layer + 1) * 3.2,
+        driftY: -(layer + 1) * 1.8,
         color: STAR_COLORS[i % STAR_COLORS.length],
       };
     });
 
     let rafId = 0;
+    let previousTime = 0;
     const render = (time: number) => {
       ctx.clearRect(0, 0, width, height);
       const t = time * 0.001;
+      const delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
+      previousTime = time;
 
       for (const s of stars) {
         if (!prefersReducedMotion) {
-          s.x += s.driftX;
-          s.y += s.driftY;
+          s.x += s.driftX * delta;
+          s.y += s.driftY * delta;
           if (s.x > width + 4) s.x = -4;
           if (s.y < -4) s.y = height + 4;
         }

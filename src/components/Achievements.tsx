@@ -57,7 +57,7 @@ const achievementsList: Milestone[] = [
   },
   {
     id: "chess-medallist",
-    timeframe: "2021 - 2023",
+    timeframe: "2021 to 2023",
     title: "Chess Championship Medallist",
     issuer: "Maryland Comprehensive",
     description:
@@ -67,7 +67,7 @@ const achievementsList: Milestone[] = [
   },
   {
     id: "best-goalkeeper",
-    timeframe: "2017 - 2023",
+    timeframe: "2017 to 2023",
     title: "Best Goalkeeper",
     issuer: "Maryland Comprehensive",
     description:
@@ -77,7 +77,7 @@ const achievementsList: Milestone[] = [
   },
   {
     id: "goal-scorer",
-    timeframe: "2021 - 2022",
+    timeframe: "2021 to 2022",
     title: "Highest Goal Scorer",
     issuer: "Helmbridge Football Club",
     description:
@@ -97,7 +97,7 @@ const achievementsList: Milestone[] = [
   },
   {
     id: "school-pianist",
-    timeframe: "2017 - 2023",
+    timeframe: "2017 to 2023",
     title: "School Pianist (Part Time)",
     issuer: "Maryland Comprehensive",
     description:

@@ -20,7 +20,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "@/data/projects";
 import type { StaticProject } from "@/data/projects";
 
-// Dynamic imports — keeps Three.js and Canvas out of SSR bundle
+// Dynamic imports keep Three.js and Canvas out of the SSR bundle
 const CadViewer = dynamic(() => import("@/components/CadViewer"), { ssr: false });
 const PcbViewer = dynamic(() => import("@/components/PcbViewer"), { ssr: false });
 

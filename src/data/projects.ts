@@ -148,8 +148,8 @@ export const projects: StaticProject[] = [
     ],
     files: [
       { label: "Project Report (PDF)",          filename: "Voltage Stability Model Report Amended.pdf",  type: "pdf" },
-      { label: "Project Report (Word - Final)", filename: "Voltage Stability Model Report Amended.docx", type: "doc" },
-      { label: "Project Report (Word - Draft)", filename: "Voltage Stability Model Report.docx",         type: "doc" },
+      { label: "Final Project Report (Word)", filename: "Voltage Stability Model Report Amended.docx", type: "doc" },
+      { label: "Draft Project Report (Word)", filename: "Voltage Stability Model Report.docx",         type: "doc" },
       { label: "Jupyter Notebook (Model v3.0)", filename: "Voltage_Stability_Prediction_model_3_0.ipynb", type: "other" },
     ],
     icon: Database,
@@ -159,9 +159,9 @@ export const projects: StaticProject[] = [
     title: "Apollo: Offline Clinical AI Assistant",
     tagline: "Offline-First Decision Support for Nigerian Healthcare",
     badge: "Coming Soon!",
-    description: "Apollo is a production-ready, offline-first clinical decision support system designed specifically for healthcare workers in resource-constrained environments across Nigeria and Africa. Uses advanced RAG architecture and operates under 4.5GB RAM.",
+    description: "Apollo is a production ready clinical decision support system designed specifically for healthcare workers in resource constrained environments across Nigeria and Africa. Uses advanced RAG architecture and operates under 4.5GB RAM.",
     summary: [
-      "Apollo is a production-ready, offline-first clinical decision support system designed specifically for healthcare workers in resource-constrained environments across Nigeria and Africa. Built with advanced retrieval-augmented generation (RAG) architecture, Apollo delivers evidence-based medical guidance entirely on commodity laptops with no cloud dependencies and a memory footprint under 4.5GB RAM.",
+      "Apollo is a production ready clinical decision support system designed specifically for healthcare workers in resource constrained environments across Nigeria and Africa. Built with advanced retrieval augmented generation (RAG) architecture, Apollo delivers evidence based medical guidance entirely on commodity laptops with no cloud dependencies and a memory footprint under 4.5GB RAM.",
       "1. Retrieval-Augmented Generation (RAG): Indexes medical PDFs, textbooks, and clinical guidelines. Converts documents to searchable vectors using sentence-transformers, retrieving relevant clinical content with citation tracking and source attribution.",
       "2. HyDE (Hypothetical Document Embedding): Generates synthetic clinical reference paragraphs for vague queries to bridge the semantic gap between patient lay language and medical terminology without additional RAM usage.",
       "3. Async Cross-Encoder Re-Ranking: Offloads CPU-intensive relevance scoring to background threads, maintaining a responsive event loop with asyncio.run_in_executor and reducing latency spikes during high-concurrency usage.",

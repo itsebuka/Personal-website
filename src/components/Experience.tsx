@@ -168,7 +168,7 @@ const secondaryDocs: SecondaryDoc[] = [
 const professionalLog: Role[] = [
   {
     id: "role-vireon",
-    period: "2026 – PRESENT",
+    period: "2026 to PRESENT",
     company: "Vireon Technologies",
     title: "PCB Designer & Associate CAD & Hardware Engineer",
     logo: "/images/logos/vireon.png",
@@ -195,7 +195,7 @@ const professionalLog: Role[] = [
   },
   {
     id: "role-ikeja",
-    period: "2026 – PRESENT",
+    period: "2026 to PRESENT",
     company: "Ikeja Electric Distribution Company",
     title: "Junior Electrical Engineering Intern",
     logo: "/images/logos/ikeja-electric.png",
@@ -222,7 +222,7 @@ const professionalLog: Role[] = [
   },
   {
     id: "role-pau",
-    period: "2023 – PRESENT",
+    period: "2023 to PRESENT",
     company: "Pan-Atlantic University",
     title: "BSc in Electrical and Electronics Engineering",
     logo: "/images/logos/pau.png",
@@ -246,7 +246,7 @@ const professionalLog: Role[] = [
   },
   {
     id: "role-mcss",
-    period: "2017 – 2023",
+    period: "2017 to 2023",
     company: "Maryland Comprehensive Secondary School",
     title: "Science Student",
     logo: "/images/logos/mcss.png",
@@ -263,7 +263,7 @@ const professionalLog: Role[] = [
   },
   {
     id: "role-holly-garden",
-    period: "2011 – 2017",
+    period: "2011 to 2017",
     company: "Holly Garden School",
     title: "Primary Education & Best Graduating Student",
     logo: "/images/logos/holly-garden.png",
@@ -434,7 +434,7 @@ export default function Experience() {
           </p>
         </div>
 
-        {/* Clean Vertical Timeline — no orphan slots */}
+        {/* Clean vertical timeline with no orphan slots */}
         <div className="relative flex flex-col gap-5 sm:gap-6">
           {/* Vertical rail */}
           <div
@@ -674,7 +674,7 @@ export default function Experience() {
                       </button>
                     ))}
                     <span className="px-3 py-2 text-[10px] text-zinc-600 italic whitespace-nowrap">
-                      Upcoming: 400L S1 – 500L S2 (In Progress)
+                      Upcoming: 400L S1 to 500L S2 (In Progress)
                     </span>
                   </div>
 
