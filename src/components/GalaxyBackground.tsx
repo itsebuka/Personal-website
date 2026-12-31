@@ -72,8 +72,8 @@ export default function GalaxyBackground() {
         phase: Math.random() * Math.PI * 2,
         speed: 0.4 + Math.random() * 1.1,
         // Pixels per second, scaled by the elapsed frame time below.
-        driftX: (layer + 1) * 3.2,
-        driftY: -(layer + 1) * 1.8,
+        driftX: (layer + 1) * 8,
+        driftY: -(layer + 1) * 4.5,
         color: STAR_COLORS[i % STAR_COLORS.length],
       };
     });
