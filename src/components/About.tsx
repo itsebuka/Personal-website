@@ -14,7 +14,7 @@ export default function About() {
             About Me
           </h2>
           <p className="font-sans text-sm sm:text-base text-zinc-400 mt-3 max-w-2xl mx-auto">
-            Electrical &amp; Electronics Engineering undergraduate building hardware, power systems, and applied AI.
+            Electrical &amp; Electronics Engineering undergraduate building hardware, power systems, and software.
           </p>
         </div>
 
@@ -97,7 +97,7 @@ export default function About() {
                   Focus
                 </span>
                 <span className="font-sans text-sm font-semibold text-white text-right">
-                  PCB · Embedded · AI
+                  PCB · Embedded · Software
                 </span>
               </div>
               <div className="py-3 flex items-center justify-between gap-4">

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ebuka Eleogu | Electrical & Electronics Engineering",
     description:
-      "Multilayer PCB design, embedded C++ firmware, 3D CAD prototyping, power grid systems, and applied AI.",
+      "Multilayer PCB design, embedded C++ firmware, 3D CAD prototyping, power grid systems, and software.",
     url: "/",
     siteName: "Ebuka Eleogu",
     type: "website",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ebuka Eleogu | Electrical & Electronics Engineering",
     description:
-      "Multilayer PCB design, embedded C++ firmware, 3D CAD prototyping, power grid systems, and applied AI.",
+      "Multilayer PCB design, embedded C++ firmware, 3D CAD prototyping, power grid systems, and software.",
     images: ["/og-image.png"],
   },
 };

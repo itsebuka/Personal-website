@@ -56,13 +56,13 @@ const specialties: Specialty[] = [
     icon: Radio,
   },
   {
-    title: "Applied AI & Full-Stack",
-    focus: "RAG, ML & Web Systems",
+    title: "Software & Full-Stack",
+    focus: "Web Applications & Data Systems",
     description:
-      "Building modern web applications using React, Next.js, and TypeScript, alongside Python ML and retrieval-augmented generation (RAG) systems designed for real-world deployment.",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Python", "RAG Architecture", "AI Coding Agents", "Prompt Engineering"],
+      "Building modern web applications using React, Next.js, and TypeScript, alongside Python tools for document search and data processing.",
+    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Python", "Document Search", "Automation", "Full Stack Development"],
     proof: [
-      { label: "Apollo Clinical AI", href: "/projects/apollo-clinical-ai" },
+      { label: "Apollo Clinical Assistant", href: "/projects/apollo-clinical-ai" },
       { label: "Poseidon Grid Map", href: "/projects/poseidon-ikeja-grid-map" },
       { label: "Voltage Stability Model", href: "/projects/voltage-stability-model" },
     ],
@@ -96,7 +96,7 @@ export default function Skills() {
             My Skills
           </h2>
           <p className="font-sans text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
-            As an Electrical &amp; Electronics Engineering undergraduate at Pan-Atlantic University, my academic coursework grounds me in core engineering principles. Beyond the classroom, I build across 3D CAD, embedded firmware, PCB layout, and applied AI software, with shipped projects below.
+            As an Electrical &amp; Electronics Engineering undergraduate at Pan-Atlantic University, my academic coursework grounds me in core engineering principles. Beyond the classroom, I build across 3D CAD, embedded firmware, PCB layout, and software, with shipped projects below.
           </p>
         </div>
 

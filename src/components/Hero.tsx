@@ -34,7 +34,7 @@ const roles = [
   "Embedded Systems & Firmware",
   "Power & Grid Engineering",
   "3D CAD & Hardware Design",
-  "Applied AI Engineering",
+  "Software Engineering",
 ];
 
 export default function Home() {
