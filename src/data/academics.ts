@@ -1,6 +1,6 @@
 export type CompetencyDomain =
   | "Practical Labs & SIWES"
-  | "AI, Computing & Software"
+  | "Computing & Software"
   | "Communications & Enterprise"
   | "Core Electrical & Electronics"
   | "Thermofluids & Materials"
@@ -93,7 +93,7 @@ export const ACADEMIC_SEMESTERS: SemesterRecord[] = [
     courses: [
       { code: "GET 201", title: "Applied Electricity I", units: 3, score: 45, grade: "D", points: 6, domain: "Core Electrical & Electronics" },
       { code: "GET 207", title: "Applied Mechanics I", units: 3, score: 55, grade: "C", points: 9, domain: "Math, Physics & Modeling" },
-      { code: "GET 211", title: "Computing and Software Engineering", units: 3, score: 57, grade: "C", points: 9, domain: "AI, Computing & Software" },
+      { code: "GET 211", title: "Computing and Software Engineering", units: 3, score: 57, grade: "C", points: 9, domain: "Computing & Software" },
       { code: "EEE 204", title: "Electrical Engineering Materials", units: 3, score: 62, grade: "B", points: 12, domain: "Core Electrical & Electronics" },
       { code: "GET 203", title: "Engineering Graphics and Solid Modeling II", units: 2, score: 46, grade: "D", points: 4, domain: "Math, Physics & Modeling" },
       { code: "GET 209", title: "Engineering Mathematics I", units: 3, score: 47, grade: "D", points: 6, domain: "Math, Physics & Modeling" },
@@ -165,7 +165,7 @@ export const ACADEMIC_SEMESTERS: SemesterRecord[] = [
       { code: "PAU-EEE 310", title: "Electric Machines", units: 2, score: 48, grade: "D", points: 4, domain: "Core Electrical & Electronics" },
       { code: "EEE 324", title: "Electromagnetic Fields and Waves I", units: 2, score: 47, grade: "D", points: 4, domain: "Core Electrical & Electronics" },
       { code: "GET 302", title: "Engineering Mathematics IV", units: 3, score: 65, grade: "B", points: 12, domain: "Math, Physics & Modeling" },
-      { code: "GET 307", title: "Introduction to AI, Machine Learning & Convergent Technologies", units: 3, score: 71, grade: "A", points: 15, domain: "AI, Computing & Software" },
+      { code: "GET 307", title: "Introduction to Emerging Technologies", units: 3, score: 71, grade: "A", points: 15, domain: "Computing & Software" },
       { code: "PAU-EEE 312", title: "Laboratory Practicals II (EEE)", units: 2, score: 70, grade: "A", points: 10, domain: "Practical Labs & SIWES" },
       { code: "GET 399", title: "SIWES II: Student Experience Work Scheme", units: 4, score: 72, grade: "A", points: 20, domain: "Practical Labs & SIWES" },
       { code: "GET 304", title: "Technical Writing and Communication", units: 3, score: 80, grade: "A", points: 15, domain: "Communications & Enterprise" },
@@ -176,7 +176,7 @@ export const ACADEMIC_SEMESTERS: SemesterRecord[] = [
 export const DOMAIN_ORDER: CompetencyDomain[] = [
   "Practical Labs & SIWES",
   "Communications & Enterprise",
-  "AI, Computing & Software",
+  "Computing & Software",
   "Thermofluids & Materials",
   "Core Electrical & Electronics",
   "Math, Physics & Modeling",

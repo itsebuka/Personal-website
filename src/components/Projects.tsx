@@ -117,7 +117,7 @@ const PROJECT_VISUAL_META: Record<string, { label: string; accent: string; video
     accent: "from-emerald-950/30 via-[#111513] to-[#0d0d0d]",
   },
   "apollo-clinical-ai": {
-    label: "Offline RAG · <4.5GB RAM",
+    label: "Offline Clinical Reference · <4.5GB RAM",
     accent: "from-purple-950/40 via-[#14111a] to-[#0d0d0d]",
   },
   "poseidon-ikeja-grid-map": {

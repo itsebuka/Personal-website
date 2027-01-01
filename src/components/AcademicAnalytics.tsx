@@ -31,7 +31,7 @@ const GRADE_COLORS: Record<string, string> = {
 const RADAR_SHORT_LABELS: Record<CompetencyDomain, string> = {
   "Practical Labs & SIWES": "Labs & SIWES",
   "Communications & Enterprise": "Comms & Ent.",
-  "AI, Computing & Software": "AI & Software",
+  "Computing & Software": "Computing & Software",
   "Thermofluids & Materials": "Thermo & Mat.",
   "Core Electrical & Electronics": "Core EEE",
   "Math, Physics & Modeling": "Math & Physics",
@@ -105,7 +105,7 @@ export default function AcademicAnalytics() {
     () =>
       [
         "Practical Labs & SIWES",
-        "AI, Computing & Software",
+        "Computing & Software",
         "Communications & Enterprise",
         "Thermofluids & Materials",
         "Core Electrical & Electronics",

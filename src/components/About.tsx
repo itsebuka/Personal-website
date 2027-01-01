@@ -171,10 +171,10 @@ export default function About() {
               </div>
             </div>
             <p className="font-sans text-sm text-zinc-400 leading-relaxed mb-1">
-              Combining KiCad PCB design, Fusion 360 CAD, and STM32/ESP32 firmware with Python ML, offline RAG, and real-time GIS dashboards.
+              Combining KiCad PCB design, Fusion 360 CAD, STM32 and ESP32 firmware, Python tools, and real-time GIS dashboards.
             </p>
             <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-[#1e1e1e]">
-              {["KiCad", "Fusion 360", "STM32 / ESP32", "Python / RAG"].map((tag) => (
+              {["KiCad", "Fusion 360", "STM32 / ESP32", "Python", "GIS"].map((tag) => (
                 <span
                   key={tag}
                   className="font-mono text-[11px] text-zinc-300 px-2.5 py-1 bg-[#181818] border border-[#282828] rounded-md"
