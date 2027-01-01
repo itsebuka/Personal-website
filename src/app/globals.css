@@ -17,6 +17,9 @@
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
+  --accent: #67e8f9;
+  --accent-soft: rgba(103, 232, 249, 0.12);
+  --accent-line: rgba(103, 232, 249, 0.28);
 }
 
 html.light {
@@ -31,7 +34,14 @@ html.light {
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
+  --accent: #0e7490;
+  --accent-soft: rgba(14, 116, 144, 0.1);
+  --accent-line: rgba(14, 116, 144, 0.25);
 }
+
+.accent-text { color: var(--accent); }
+.active-indicator { background-color: var(--accent); box-shadow: 0 0 12px var(--accent-line); }
+html:not(.light) .nav-header { background-image: linear-gradient(90deg, rgba(8, 20, 24, 0.96), rgba(10, 10, 10, 0.96) 42%); }
 
 /* ─── Base Reset ───────────────────────────────────────────── */
 *,

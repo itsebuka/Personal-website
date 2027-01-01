@@ -27,7 +27,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 md:gap-3 group" id="nav-logo">
-          <Layers className="w-5 h-5 md:w-6 md:h-6 text-zinc-500 group-hover:text-white transition-colors duration-200 logo-icon" />
+          <Layers className="w-5 h-5 md:w-6 md:h-6 accent-text group-hover:text-white transition-colors duration-200 logo-icon" />
           <span className="font-serif text-lg md:text-xl font-bold text-white tracking-wide logo-text">
             Ebuka&apos;s Portfolio
           </span>
